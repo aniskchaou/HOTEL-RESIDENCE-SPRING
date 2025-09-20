@@ -28,25 +28,25 @@
     <div class="login-area login-bg">
         <div class="container">
             <div class="login-box ptb--100">
-                 <form th:action="@{/login}" method="post">
-                    <div class="login-form-head">
-                        <h4 th:text="${login.pageTitleI18n}">Sign In</h4>
-                      <!--    <p>Hello there, Sign in and start managing your Admin Template</p>-->
+                <form th:action="@{/login}" method="post" autocomplete="on">
+                    <div class="login-form-head text-center">
+                        <h4 th:text="${login.pageTitleI18n}" style="font-weight:700;">Sign In</h4>
+                        <!-- <p class="text-muted" style="font-size:0.95rem;">Welcome back! Please login to your account.</p> -->
                     </div>
                     <div class="login-form-body">
-                        <div class="form-gp">
-                            <label for="exampleInputEmail1" th:text="${login.adminI18n}">Username</label>
-                            <input type="text" id="exampleInputEmail1" value="admin" name="username">
+                        <div class="form-gp mb-4">
+                            <label for="exampleInputEmail1" th:text="${login.adminI18n}" class="form-label">Username</label>
+                            <input type="text" id="exampleInputEmail1" name="username" class="form-control" placeholder="Enter username" required autofocus style="border-radius:8px;" value="admin">
                             <i class="ti-email"></i>
                             <div class="text-danger"></div>
                         </div>
-                        <div class="form-gp">
-                            <label for="exampleInputPassword1" th:text="${login.passwordI18n}">Password</label>
-                            <input type="password" value="admin" name="password" id="exampleInputPassword1">
+                        <div class="form-gp mb-4">
+                            <label for="exampleInputPassword1" th:text="${login.passwordI18n}" class="form-label" value="admin">Password</label>
+                            <input type="password" name="password" id="exampleInputPassword1" class="form-control" placeholder="Enter password" required style="border-radius:8px;">
                             <i class="ti-lock"></i>
                             <div class="text-danger"></div>
                         </div>
-                       <!--  <div class="row mb-4 rmber-area">
+                        <div class="row mb-3 rmber-area">
                             <div class="col-6">
                                 <div class="custom-control custom-checkbox mr-sm-2">
                                     <input type="checkbox" class="custom-control-input" id="customControlAutosizing">
@@ -54,18 +54,16 @@
                                 </div>
                             </div>
                             <div class="col-6 text-right">
-                                <a href="#">Forgot Password?</a>
+                                <a href="#" class="text-primary">Forgot Password?</a>
                             </div>
-                        </div>--> 
-                        <div class="submit-btn-area">
-                            <button id="form_submit" type="submit" th:text="${login.loginI18n}">Sign In <i class="ti-arrow-right"></i></button>
-                             <a  th:href="@{/}" type="button"  style="margin-top:7px;" class="btn btn-primary btn-lg btn-block"
-                             th:text="${login.websiteI18n}"
-                             >Website   <i class="ti-arrow-right"></i></a>
+                        </div>
+                        <div class="submit-btn-area mt-4">
+                            <button id="form_submit" type="submit" class="btn btn-primary btn-lg btn-block" style="border-radius:20px;font-weight:600;" th:text="${login.loginI18n}">Sign In <i class="ti-arrow-right"></i></button>
+                            <a th:href="@{/}" type="button" style="margin-top:7px;border-radius:20px;font-weight:600;" class="btn btn-outline-primary btn-lg btn-block" th:text="${login.websiteI18n}">Website <i class="ti-arrow-right"></i></a>
                         </div>
                         <!--  
                         <div class="form-footer text-center mt-5">
-                            <p class="text-muted">Don't have an account? <a href="register.html">Sign up</a></p>
+                            <p class="text-muted">Don't have an account? <a href="register.html" class="text-primary">Sign up</a></p>
                         </div>-->
                     </div>
                 </form>

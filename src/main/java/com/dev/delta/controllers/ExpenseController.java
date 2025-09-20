@@ -62,6 +62,18 @@ public class ExpenseController {
 	public String getExpenses(Model model) {
 		List<Expense> expenses = expenseService.getExpenses();
 		model.addAttribute("items", expenses);
+
+		// Summary statistics
+		int totalExpenses = expenses.size();
+		long paidExpenses = expenses.stream().filter(e -> "Paid".equalsIgnoreCase(e.getStatus())).count();
+		long pendingExpenses = expenses.stream().filter(e -> "Pending".equalsIgnoreCase(e.getStatus())).count();
+		long overdueExpenses = expenses.stream().filter(e -> "Overdue".equalsIgnoreCase(e.getStatus())).count();
+
+		model.addAttribute("totalExpenses", totalExpenses);
+		model.addAttribute("paidExpenses", paidExpenses);
+		model.addAttribute("pendingExpenses", pendingExpenses);
+		model.addAttribute("overdueExpenses", overdueExpenses);
+
 		String lang = informationService.getSeletedLang();
 		ExpenseI18n cityI18n = expenseI18nRepository.findByLangI18n(lang);
 		model.addAttribute("itemI18n", cityI18n);

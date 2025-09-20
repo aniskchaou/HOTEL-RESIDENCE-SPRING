@@ -16,10 +16,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import com.dev.delta.email.EmailService;
 import com.dev.delta.email.EmailSetting;
@@ -190,7 +187,7 @@ public class CheckInController {
 	 * @param model
 	 * @return
 	 */
-	@GetMapping("/checkins")
+	/* @GetMapping("/checkins")
 	public String getCheckIns(Model model) {
 		List<CheckIn> checkIns = checkInService.getCheckIns();
 
@@ -201,7 +198,25 @@ public class CheckInController {
 		menuHeaderUtil.getMenuHeader(model);
 
 		return "checkin/checkins";
-	}
+	} */
+
+	@GetMapping("/checkins")
+public String getCheckIns(@RequestParam(value = "selectedId", required = false) Long selectedId, Model model) {
+    List<CheckIn> checkIns = checkInService.getCheckIns();
+    model.addAttribute("items", checkIns);
+		String lang = informationService.getSeletedLang();
+		CheckInI18n checkI18n = checkInI18nRepository.findByLangI18n(lang);
+		model.addAttribute("itemI18n", checkI18n);
+		menuHeaderUtil.getMenuHeader(model);
+
+    if (selectedId != null) {
+        CheckIn selectedItem = checkInService.findById(selectedId);
+        model.addAttribute("selectedItem", selectedItem);
+    }
+
+    // ...other attributes...
+    return "checkin/checkins";
+}
 
 	@GetMapping("/checkinsclient")
 	public String getCheckInsClient(Model model) {
@@ -247,24 +262,24 @@ public class CheckInController {
 
 		Customer customer = new Customer();
 		customer.setAddress(checkIn.getAddress());
-		customer.setAge(checkIn.getAge());
+		customer.setAge(String.valueOf(checkIn.getAge()));
 		customer.setCity(checkIn.getCity());
 		customer.setCountry(checkIn.getCountry());
 		customer.setEmail(checkIn.getEmail());
-		customer.setFullname(checkIn.getFullname());
+		customer.setFullname(checkIn.getFullName());
 		customer.setGender(checkIn.getGender());
-		customer.setMobile(checkIn.getMobile());
+		customer.setMobile(checkIn.getPhone());
 		customer.setUser(user);
 		customerService.save(customer);
 
-		checkIn.setCutomer(customer);
+		checkIn.setCustomer(customer);
 		checkIn.setPaymentStatus("Paid");
 		checkIn.setStatus("CheckIn");
 		checkInService.save(checkIn);
 
 		notification = new Notification();
 		notification.setDate(new Date().toString());
-		notification.setName("New checkin added by " + checkIn.getFullname());
+		notification.setName("New checkin added by " + checkIn.getFullName());
 		notificationRepository.save(notification);
 
 		invoice = new Invoice();
@@ -288,14 +303,14 @@ public class CheckInController {
 		sendEmail(checkIn);
 		notification = new Notification();
 		notification.setDate(new Date().toString());
-		notification.setName("New checkin added by " + checkIn.getFullname());
+		notification.setName("New checkin added by " + checkIn.getFullName());
 		notificationRepository.save(notification);
 		return "redirect:/";
 	}
 
 	void sendEmail(CheckIn checkIn) throws AddressException, MessagingException, IOException {
 		String subject = "";
-		String body = "Dear " + checkIn.getFullname()
+		String body = "Dear " + checkIn.getFullName()
 				+ "This email is to confirm your booking  on {booking_date} for a single room for {number_of_night} nights with breakfast at the {website_title}."
 				+ " The check-in date shall be on " + checkIn.getCheckIn() + " and the check-out date shall " + "be on "
 				+ checkIn.getCheckOut() + "." + "Further details of your booking are listed below";
@@ -390,7 +405,7 @@ public class CheckInController {
 		model.addAttribute("room", room);
 		model.addAttribute("foods", foods);
 		model.addAttribute("checkin", checkInService.findById(checkId));
-		model.addAttribute("customer", checkInService.findById(checkId).getCutomer());
+		model.addAttribute("customer", checkInService.findById(checkId).getCustomer());
 
 		String lang = informationService.getSeletedLang();
 		FoodOrderI18n foodI18n = foodOrderI18nRepository.findByLangI18n(lang);
@@ -409,7 +424,7 @@ public class CheckInController {
 			System.err.println(e.getName());
 		});
 		model.addAttribute("checkin", checkInService.findById(checkId));
-		model.addAttribute("customer", checkInService.findById(checkId).getCutomer());
+		model.addAttribute("customer", checkInService.findById(checkId).getCustomer());
 
 		String lang = informationService.getSeletedLang();
 		LaundryOrderI18n laundryI18n = laundryOrderI18nRepository.findByLangI18n(lang);
@@ -424,7 +439,7 @@ public class CheckInController {
 		model.addAttribute("beds", bedService.getBeds());
 		model.addAttribute("room", room);
 		model.addAttribute("checkin", checkInService.findById(checkId));
-		model.addAttribute("customer", checkInService.findById(checkId).getCutomer());
+		model.addAttribute("customer", checkInService.findById(checkId).getCustomer());
 
 		String lang = informationService.getSeletedLang();
 		ExtraBedI18n extrabed = extraBedI18nRepository.findByLangI18n(lang);
@@ -438,7 +453,7 @@ public class CheckInController {
 		Room room = roomService.findById(id).get();
 		model.addAttribute("room", room);
 		model.addAttribute("checkin", checkInService.findById(checkId));
-		model.addAttribute("customer", checkInService.findById(checkId).getCutomer());
+		model.addAttribute("customer", checkInService.findById(checkId).getCustomer());
 
 		String lang = informationService.getSeletedLang();
 		HouseKeepingOrderI18n housekeepingI18n = houseKeepingOrderI18nRepository.findByLangI18n(lang);

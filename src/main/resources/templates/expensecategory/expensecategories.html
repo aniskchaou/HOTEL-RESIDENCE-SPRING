@@ -116,6 +116,7 @@
 										<thead class="bg-light text-capitalize">
 											<tr>
 												<th th:text="${itemI18n.CategoryNameI18n}">Name</th>
+												<th>Status</th>
 												<th></th>
 											</tr>
 										</thead>
@@ -123,18 +124,23 @@
 											<tr th:each="item:${items}">
 												<td th:text="${item.CategoryName}"></td>
 												<td>
-												<a type="button" 
-													class="btn btn-flat btn-warning btn-xs mb-3"
-													th:href="@{/editexpensecategory/{id}(id=${item.id}) }"> 
-													<i class="fa fa-edit" aria-hidden="true"></i>
-												</a>
-												
-												<a type="button" 
-													onclick="return confirm('Are you sure?') ? true : false;"
-													class="btn btn-flat btn-danger btn-xs mb-3"
-													th:href="@{/deleteexpensecategory/{id}(id=${item.id}) }"> 
-													<i class="fa fa-trash" aria-hidden="true"></i>
-												</a></td>
+													<span th:if="${item.Status == 'Active'}" class="badge badge-success" style="padding:5px 12px;border-radius:16px;">Active</span>
+													<span th:if="${item.Status == 'Inactive'}" class="badge badge-secondary" style="padding:5px 12px;border-radius:16px;">Inactive</span>
+													<span th:if="${item.Status != 'Active' and item.Status != 'Inactive'}" class="badge badge-info" style="padding:5px 12px;border-radius:16px;" th:text="${item.Status}"></span>
+												</td>
+												<td>
+													<a type="button" 
+														class="btn btn-flat btn-warning btn-xs mb-3"
+														th:href="@{/editexpensecategory/{id}(id=${item.id}) }"> 
+														<i class="fa fa-edit" aria-hidden="true"></i>
+													</a>
+													<a type="button" 
+														onclick="return confirm('Are you sure?') ? true : false;"
+														class="btn btn-flat btn-danger btn-xs mb-3"
+														th:href="@{/deleteexpensecategory/{id}(id=${item.id}) }"> 
+														<i class="fa fa-trash" aria-hidden="true"></i>
+													</a>
+												</td>
 											</tr>
 
 										</tbody>

@@ -28,7 +28,7 @@ public class CheckInService {
 	}
 
 	public List<CheckIn> getCheckInByCustomer(Customer customer) {
-		return checkInRepository.findByCutomer(customer);
+		return checkInRepository.findByCustomer(customer);
 	}
 
 	/**

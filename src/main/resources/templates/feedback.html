@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Feedback</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Feedback</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Message</th>
+                    <th>Rating</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="feedback : ${feedbacks}">
+                    <td th:text="${feedback.id}"></td>
+                    <td th:text="${feedback.customer?.name}"></td>
+                    <td th:text="${feedback.message}"></td>
+                    <td th:text="${feedback.rating}"></td>
+                    <td th:text="${feedback.submittedAt}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

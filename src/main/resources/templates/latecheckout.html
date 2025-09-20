@@ -1,0 +1,353 @@
+
+<!doctype html>
+<html class="no-js" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Late Checkout Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/metisMenu.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/default-css.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
+</head>
+<body>
+    <div id="preloader"><div class="loader"></div></div>
+    <div class="page-container">
+        <div class="sidebar-menu">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <a th:href="@{/}"><img src="assets/images/icon/logo.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="main-menu">
+                <div th:insert="includes/menu :: menu"></div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-sm-8 clearfix">
+                        <div class="nav-btn pull-left"><span></span><span></span><span></span></div>
+                        <div class="search-box pull-left">
+                            <form action="#">
+                                <input type="text" name="search" placeholder="Search Late Checkouts..." required> <i class="ti-search"></i>
+                            </form>
+                        </div>
+                    </div>
+                    <span class="col-md-6 col-sm-4 clearfix" th:insert="includes/notification_bar :: notification_bar"></span>
+                </div>
+            </div>
+            <div class="page-title-area">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <div class="breadcrumbs-area clearfix">
+                            <h4 class="page-title pull-left">Late Checkout Management</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 clearfix">
+                        <div th:insert="includes/usermenu :: usermenu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content-inner">
+                <div class="container-fluid mb-3">
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <button class="btn btn-success btn-sm" data-toggle="modal" data-target="#addLateCheckoutModal"><i class="fa fa-plus"></i> New Request</button>
+                            <button class="btn btn-danger btn-sm mx-1" id="bulkDelete" disabled><i class="fa fa-trash"></i> Bulk Delete</button>
+                            <button class="btn btn-info btn-sm mx-1" id="bulkApprove" disabled><i class="fa fa-check"></i> Bulk Approve</button>
+                            <button class="btn btn-warning btn-sm mx-1" id="bulkReject" disabled><i class="fa fa-times"></i> Bulk Reject</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button class="btn btn-outline-success btn-sm" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-control-sm" placeholder="Search by customer/room/status">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Status</option>
+                                <option>Pending</option>
+                                <option>Approved</option>
+                                <option>Rejected</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Room Type</option>
+                                <option>Single</option>
+                                <option>Double</option>
+                                <option>Suite</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Floor</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="filter-bar mb-3 d-flex flex-wrap gap-2 align-items-center">
+                                    <input type="text" id="searchInput" class="form-control form-control-sm w-auto mx-1" placeholder="Search...">
+                                    <label>Status:
+                                        <select id="statusFilter" class="form-control form-control-sm w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </label>
+                                    <label>Room Type:
+                                        <select id="typeFilter" class="form-control form-control-sm w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Double">Double</option>
+                                            <option value="Suite">Suite</option>
+                                        </select>
+                                    </label>
+                                    <button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                                    <button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                                </div>
+                                <div class="bulk-actions mb-2">
+                                    <button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+                                    <button class="btn btn-info btn-xs" id="bulkApprove" disabled>Bulk Approve</button>
+                                    <button class="btn btn-warning btn-xs" id="bulkReject" disabled>Bulk Reject</button>
+                                </div>
+                                <h4 class="header-title">
+                                    <button class="btn btn-rounded btn-success mb-3" data-toggle="modal" data-target="#addLateCheckoutModal"><i class="fa fa-plus"></i> New Request</button>
+                                </h4>
+                                <div class="data-tables">
+                                    <table id="dataTable" class="table table-bordered table-hover text-center">
+                                        <thead class="bg-light text-capitalize">
+                                            <tr>
+                                                <th><input type="checkbox" id="selectAll"></th>
+                                                <th>ID</th>
+                                                <th>Requested Time</th>
+                                                <th>Approved Time</th>
+                                                <th>Status</th>
+                                                <th>Notes</th>
+                                                <th>Customer</th>
+                                                <th>Room</th>
+                                                <th>Fee</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="late : ${lateCheckouts}">
+                                                <td><input type="checkbox" class="row-select"></td>
+                                                <td th:text="${late.id}"></td>
+                                                <td th:text="${late.requestedTime}"></td>
+                                                <td th:text="${late.approvedTime}"></td>
+                                                <td><span class="badge" th:classappend="${late.status == 'Approved'} ? 'badge-success' : ${late.status == 'Rejected'} ? 'badge-danger' : 'badge-warning'" th:text="${late.status}"></span></td>
+                                                <td th:text="${late.notes}"></td>
+                                                <td th:text="${late.customer?.name}"></td>
+                                                <td th:text="${late.room?.roomNumber}"></td>
+                                                <td><span th:text="${late.fee}"></span> <span th:if="${late.discountApplied}" class="badge badge-info ml-1">Discount</span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                                        <div class="dropdown-menu">
+                                                            <h6 class="dropdown-header">Late Checkout Management</h6>
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${late.id}"><i class="fa fa-eye"></i> View Details</a>
+                                                            <a class="dropdown-item" href="#" th:if="${late.status == 'Pending'}" onclick="approveRequest(this)" th:data-id="${late.id}"><i class="fa fa-check"></i> Approve</a>
+                                                            <a class="dropdown-item text-danger" href="#" th:if="${late.status == 'Pending'}" onclick="rejectRequest(this)" th:data-id="${late.id}"><i class="fa fa-times"></i> Reject</a>
+                                                            <a class="dropdown-item" href="#" th:if="${late.status == 'Approved'}" onclick="applyCharges(this)" th:data-id="${late.id}"><i class="fa fa-money"></i> Apply Charges</a>
+                                                            <a class="dropdown-item" href="#" th:if="${late.status == 'Approved'}" onclick="waiveCharges(this)" th:data-id="${late.id}"><i class="fa fa-gift"></i> Waive Charges</a>
+                                                            <a class="dropdown-item" href="#" onclick="notifyGuest(this)" th:data-id="${late.id}"><i class="fa fa-bell"></i> Notify Guest</a>
+                                                            <a class="dropdown-item" href="#" onclick="logNote(this)" th:data-id="${late.id}"><i class="fa fa-sticky-note"></i> Log Note</a>
+                                                            <div class="dropdown-divider"></div>
+                                                            <h6 class="dropdown-header">Record</h6>
+                                                            <a class="dropdown-item" href="#" onclick="archiveRequest(this)" th:data-id="${late.id}"><i class="fa fa-archive"></i> Archive</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Modals -->
+                                <div class="modal fade" id="addLateCheckoutModal" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">New Late Checkout Request</h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-6">
+                                                            <label>Customer</label>
+                                                            <input type="text" class="form-control" required>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label>Room</label>
+                                                            <input type="text" class="form-control" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-6">
+                                                            <label>Requested Time</label>
+                                                            <input type="datetime-local" class="form-control" required>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label>Notes</label>
+                                                            <textarea class="form-control" rows="2"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-success">Submit Request</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="detailsModalLabel">Late Checkout Details</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body" id="modalDetailsBody">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Timeline & History</h6>
+                                                        <ul class="list-group mb-3" id="timelineList">
+                                                            <li class="list-group-item">Request created</li>
+                                                            <li class="list-group-item">Approved</li>
+                                                            <li class="list-group-item">Charges applied</li>
+                                                            <li class="list-group-item">Guest notified</li>
+                                                        </ul>
+                                                        <h6>Notes & Tags</h6>
+                                                        <textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+                                                        <input class="form-control mb-2" placeholder="Tags (comma separated)">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Document Upload</h6>
+                                                        <input type="file" class="form-control mb-2" multiple>
+                                                        <div class="small text-muted">Attach approval docs, guest requests, or other documents.</div>
+                                                        <h6 class="mt-3">Audit Log</h6>
+                                                        <ul class="list-group" id="auditLogList">
+                                                            <li class="list-group-item">Created by Admin on 2025-08-01</li>
+                                                            <li class="list-group-item">Approved by Manager on 2025-08-02</li>
+                                                            <li class="list-group-item">Charges applied on 2025-08-03</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Analytics Section -->
+                                <div class="card mt-4">
+                                    <div class="card-header">Analytics</div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <h6>Frequency</h6>
+                                                <p>Total Late Checkouts: <span id="analyticsTotal"></span></p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Revenue</h6>
+                                                <p>Generated Fees: <span id="analyticsRevenue"></span></p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Guest Satisfaction</h6>
+                                                <p>Avg. Rating: <span id="analyticsSatisfaction"></span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div th:insert="includes/footer :: footer"></div>
+        </footer>
+        <div th:insert="includes/settings :: settings"></div>
+    </div>
+    <div th:insert="includes/scripts :: scripts"></div>
+    <script>
+        // Export table to CSV
+        if (document.getElementById('exportCsvBtn')) {
+            document.getElementById('exportCsvBtn').addEventListener('click', function() {
+                var table = document.getElementById('dataTable');
+                var rows = Array.from(table.querySelectorAll('tr'));
+                var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+                var blob = new Blob([csv], { type: 'text/csv' });
+                var url = window.URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'latecheckouts.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+        }
+        // Bulk select logic
+        const selectAll = document.getElementById('selectAll');
+        const rowCheckboxes = document.getElementsByClassName('row-select');
+        function updateBulkButtons() {
+            const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+            if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+            if(document.getElementById('bulkApprove')) document.getElementById('bulkApprove').disabled = !checked;
+            if(document.getElementById('bulkReject')) document.getElementById('bulkReject').disabled = !checked;
+        }
+        if(selectAll) {
+            selectAll.addEventListener('change', function() {
+                Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+                updateBulkButtons();
+            });
+        }
+        Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+        // Dummy modal details loader
+        window.showDetails = function(el) {
+            // Show static advanced features UI in modal
+        }
+        // Dummy advanced actions
+        window.approveRequest = function(el) { alert('Approve request: ' + el.getAttribute('data-id')); };
+        window.rejectRequest = function(el) { alert('Reject request: ' + el.getAttribute('data-id')); };
+        window.applyCharges = function(el) { alert('Apply charges for request: ' + el.getAttribute('data-id')); };
+        window.waiveCharges = function(el) { alert('Waive charges for request: ' + el.getAttribute('data-id')); };
+        window.notifyGuest = function(el) { alert('Notify guest for request: ' + el.getAttribute('data-id')); };
+        window.logNote = function(el) { alert('Log note for request: ' + el.getAttribute('data-id')); };
+        window.archiveRequest = function(el) { alert('Archive request: ' + el.getAttribute('data-id')); };
+        document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+            alert('Bulk delete for selected requests!');
+        });
+        document.getElementById('bulkApprove') && document.getElementById('bulkApprove').addEventListener('click', function() {
+            alert('Bulk approve for selected requests!');
+        });
+        document.getElementById('bulkReject') && document.getElementById('bulkReject').addEventListener('click', function() {
+            alert('Bulk reject for selected requests!');
+        });
+    </script>
+</body>
+</html>

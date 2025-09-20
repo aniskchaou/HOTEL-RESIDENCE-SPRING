@@ -8,9 +8,11 @@
 			data-toggle="dropdown"> <span th:text="${notificationNB}"></span>
 		</i>
 			<div class="dropdown-menu bell-notify-box notify-box">
-				<span class="notify-title" ><b
-					th:text="${header.messageone}+${notificationNB}+${header.messagetwonotification}"></b> <a
-					th:href="@{/checkins}" th:value="${header?.viewallbutton}">view all</a></span>
+				<!--<span class="notify-title" >
+					<b
+					th:text="${header.messageone}+${notificationNB}+${header.messagetwonotification}"></b>
+					<a>
+					th:href="@{/checkins}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${notifications}">
 						<div class="notify-thumb">
@@ -27,10 +29,10 @@
 		<li class="dropdown"><i class="fa fa-envelope-o dropdown-toggle"
 			data-toggle="dropdown"><span th:text="${messageNB}"></span></i>
 			<div class="dropdown-menu notify-box nt-enveloper-box">
-				<span class="notify-title"><b 
+			<!--	<span class="notify-title"><b
 				th:text="${header.messageone}+${messageNB}+${header.messagetwomessage}"
 				></b>
-					<a th:href="@{/messagesadmin}" th:value="${header?.viewallbutton}">view all</a></span>
+					<a th:href="@{/messagesadmin}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${messages}">
 						<div class="notify-thumb">
@@ -48,10 +50,10 @@
 		<li class="dropdown"><i class="fa fa-bed dropdown-toggle"
 			data-toggle="dropdown"><span th:text="${extrabedorderNB}"></span></i>
 			<div class="dropdown-menu notify-box nt-enveloper-box">
-				<span class="notify-title"> <b
+				<!--<span class="notify-title"> <b
 				    th:text="${header.messageone}+${extrabedorderNB}+${header.messagetwoextrabed}"
 					></b> <a
-					th:href="@{/extrabedadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>
+					th:href="@{/extrabedadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${extrabeds}">
 						<div class="notify-thumb">
@@ -59,9 +61,9 @@
 						</div>
 						<div class="notify-text">
 							<p><b th:text="${item.customer?.Fullname}"></b></p>
-							<span class="msg"
+							<!--<span class="msg"
 								th:text=" ${header?.bodymessage}+ ${item.room?.RoomNo}"></span>
-							<span th:text=" ${item?.date} ">3:15 PM</span>
+							<span th:text=" ${item?.date} ">3:15 PM</span>-->
 						</div>
 					</a>
 
@@ -70,10 +72,10 @@
 		<li class="dropdown"><i class="fa fa-adjust dropdown-toggle"
 			data-toggle="dropdown"><span th:text="${housekeepingorderNB}"></span></i>
 			<div class="dropdown-menu notify-box nt-enveloper-box">
-				<span class="notify-title"> <b
+				<!--<span class="notify-title"> <b
 				th:text="${header.messageone}+${housekeepingorderNB}+${header.messagetwohousekeeping}"
 					></b>  <a
-					th:href="@{/housekeepingadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>
+					th:href="@{/housekeepingadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${housekeepings}">
 						<div class="notify-thumb">
@@ -81,9 +83,9 @@
 						</div>
 						<div class="notify-text">
 							<p th:text="${item.customer?.Fullname}"></p>
-							<span class="msg"
+							<!--<span class="msg"
 								th:text=" ${header?.bodymessage}+ ${item.room?.RoomNo} "></span>
-							<span th:text=" ${item?.date} ">3:15 PM</span>
+							<span th:text=" ${item?.date} ">3:15 PM</span>-->
 						</div>
 					</a>
 
@@ -92,10 +94,10 @@
 		<li class="dropdown"><i class="fa fa-adn dropdown-toggle"
 			data-toggle="dropdown"><span th:text="${foodorderNB}"></span></i>
 			<div class="dropdown-menu notify-box nt-enveloper-box">
-				<span class="notify-title"> <b
+				<!--<span class="notify-title"> <b
 				  th:text="${header.messageone}+${foodorderNB}+${header.messagetwofood}"
 					></b>  <a
-					th:href="@{/foodadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>
+					th:href="@{/foodadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${foods}">
 						<div class="notify-thumb">
@@ -103,9 +105,9 @@
 						</div>
 						<div class="notify-text">
 							<p th:text="${item.customer?.Fullname}"></p>
-							<span class="msg"
-								th:text=" ${header?.bodymessage}+ ${item.room?.RoomNo} "></span>
-							<span th:text=" ${item?.date} ">3:15 PM</span>
+                            <!--<span class="msg"
+                                  th:text=" ${header?.bodymessage}+ ${item.room?.RoomNo} "></span>
+                            <span th:text=" ${item?.date} ">3:15 PM</span>-->
 						</div>
 					</a>
 
@@ -114,10 +116,10 @@
 		<li class="dropdown"><i class="fa fa-archive dropdown-toggle"
 			data-toggle="dropdown"><span th:text="${laundryorderNB}"></span></i>
 			<div class="dropdown-menu notify-box nt-enveloper-box">
-				<span class="notify-title" > <b
+				<!--<span class="notify-title" > <b
 				  th:text="${header.messageone}+${laundryorderNB}+${header.messagetwolaundry}"
 					></b>  <a
-					th:href="@{/laundryadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>
+					th:href="@{/laundryadminrequest}" th:value="${header?.viewallbutton}">view all</a></span>-->
 				<div class="nofity-list">
 					<a href="#" class="notify-item" th:each="item:${laundries}">
 						<div class="notify-thumb">
@@ -133,6 +135,5 @@
 
 				</div>
 			</div></li>
-		<!-- <li class="settings-btn"><i class="ti-settings"></i></li> -->
 	</ul>
 </div>

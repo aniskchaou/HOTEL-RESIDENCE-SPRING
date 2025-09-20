@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Maintenance</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Maintenance</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Maintenance Type</th>
+                    <th>Scheduled Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="maintenance : ${maintenances}">
+                    <td th:text="${maintenance.id}"></td>
+                    <td th:text="${maintenance.maintenanceType}"></td>
+                    <td th:text="${maintenance.scheduledDate}"></td>
+                    <td th:text="${maintenance.status}"></td>
+                    <td th:text="${maintenance.notes}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

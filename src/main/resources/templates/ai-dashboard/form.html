@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create/Edit AI Dashboard</title>
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/assets/css/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4 th:text="${dashboard?.id} != null ? 'Edit Dashboard' : 'Create Dashboard'">Create/Edit Dashboard</h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${dashboard?.id} != null ? @{'/ai-dashboard/update/' + ${dashboard.id}} : @{/ai-dashboard}" th:object="${dashboard}" method="post">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">Type</label>
+                                <input type="text" class="form-control" id="type" th:field="*{type}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <select class="form-control" id="status" th:field="*{status}">
+                                    <option value="Active">Active</option>
+                                    <option value="Paused">Paused</option>
+                                    <option value="Offline">Offline</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="created">Created</label>
+                                <input type="text" class="form-control" id="created" th:field="*{created}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastUpdated">Last Updated</label>
+                                <input type="text" class="form-control" id="lastUpdated" th:field="*{lastUpdated}" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <a th:href="@{/ai-dashboard}" class="btn btn-secondary">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

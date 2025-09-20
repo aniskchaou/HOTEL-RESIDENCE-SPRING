@@ -140,8 +140,10 @@
                                                    
                                                   </div>
                                                 
-                                                
-                                                  
+                                                  <div class="col-md-4 mb-3">
+                                                    <label for="descriptionField">Description</label>
+                                                    <input th:value="${item.description}" name="description" type="text" class="form-control" id="descriptionField" placeholder="Description">
+                                                </div>
                                             </div>
                                             <button class="btn btn-primary" type="submit" 
                                             th:text="${itemI18n.editTitleI18n}"

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shop</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Shop</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="shop : ${shops}">
+                    <td th:text="${shop.id}"></td>
+                    <td th:text="${shop.name}"></td>
+                    <td th:text="${shop.type}"></td>
+                    <td th:text="${shop.status}"></td>
+                    <td th:text="${shop.notes}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

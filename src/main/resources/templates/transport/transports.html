@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transport</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/metisMenu.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.min.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/default-css.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+    <div class="page-container">
+        <div class="sidebar-menu">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <a th:href="@{/}"><img src="assets/images/icon/logo.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="main-menu">
+                <div th:insert="includes/menu :: menu"></div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="container-fluid mb-3">
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <button class="btn btn-success btn-sm" data-toggle="modal" data-target="#addTransportModal"><i class="fa fa-plus"></i> Add Transport</button>
+                        <button class="btn btn-danger btn-sm mx-1" id="bulkDelete" disabled><i class="fa fa-trash"></i> Bulk Delete</button>
+                        <button class="btn btn-info btn-sm mx-1" id="bulkStatus" disabled><i class="fa fa-refresh"></i> Bulk Update Status</button>
+                        <button class="btn btn-secondary btn-sm mx-1" id="bulkArchive" disabled><i class="fa fa-archive"></i> Bulk Archive</button>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <button class="btn btn-outline-success btn-sm" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search by type/provider/status">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-control-sm">
+                            <option>Filter by Type</option>
+                            <option>Car</option>
+                            <option>Bus</option>
+                            <option>Shuttle</option>
+                            <option>Taxi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-control-sm">
+                            <option>Filter by Status</option>
+                            <option>Available</option>
+                            <option>In Use</option>
+                            <option>Maintenance</option>
+                            <option>Reserved</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-control-sm">
+                            <option>Filter by Provider</option>
+                            <option>Internal</option>
+                            <option>External</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-sm-8 clearfix">
+                        <div class="nav-btn pull-left">
+                            <span></span> <span></span> <span></span>
+                        </div>
+                        <div class="search-box pull-left">
+                            <form action="#">
+                                <input type="text" name="search" placeholder="Search..." required> <i class="ti-search"></i>
+                            </form>
+                        </div>
+                    </div>
+                    <span class="col-md-6 col-sm-4 clearfix" th:insert="includes/notification_bar :: notification_bar"></span>
+                </div>
+            </div>
+            <div class="page-title-area">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <div class="breadcrumbs-area clearfix">
+                            <h4 class="page-title pull-left">Transport Management</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 clearfix">
+                        <div th:insert="includes/usermenu :: usermenu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content-inner">
+                <div class="row">
+                    <div class="col-12 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="filter-bar" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+                                    <input type="text" id="searchInput" class="form-control form-control-sm d-inline-block w-auto mx-1" placeholder="Search...">
+                                    <label>Status:
+                                        <select id="statusFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Available">Available</option>
+                                            <option value="In Use">In Use</option>
+                                            <option value="Maintenance">Maintenance</option>
+                                            <option value="Reserved">Reserved</option>
+                                        </select>
+                                    </label>
+                                    <label>Type:
+                                        <select id="typeFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Car">Car</option>
+                                            <option value="Bus">Bus</option>
+                                            <option value="Shuttle">Shuttle</option>
+                                            <option value="Taxi">Taxi</option>
+                                        </select>
+                                    </label>
+                                    <button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                                    <button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                                </div>
+                                <div class="bulk-actions mb-2">
+                                    <button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+                                    <button class="btn btn-info btn-xs" id="bulkArchive" disabled>Bulk Archive</button>
+                                    <button class="btn btn-secondary btn-xs" id="bulkMaintenance" disabled>Mark as Maintenance</button>
+                                </div>
+                                <h4 class="header-title">
+                                    <a th:href="@{/add-transport}" type="button" class="btn btn-rounded btn-success mb-3">
+                                        Add Transport
+                                    </a>
+                                </h4>
+                                <div class="data-tables">
+                                    <table id="transportTable" class="text-center table table-bordered">
+                                        <thead class="bg-light text-capitalize">
+                                            <tr>
+                                                <th><input type="checkbox" id="selectAll"></th>
+                                                <th>ID</th>
+                                                <th>Transport Type</th>
+                                                <th>Provider</th>
+                                                <th>Status</th>
+                                                <th>Notes</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="transport : ${transports}">
+                                                <td><input type="checkbox" class="row-select"></td>
+                                                <td th:text="${transport.id}"></td>
+                                                <td th:text="${transport.transportType}"></td>
+                                                <td th:text="${transport.provider}"></td>
+                                                <td><span class="badge badge-info" th:text="${transport.status}"></span></td>
+                                                <td th:text="${transport.notes}"></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                                        <div class="dropdown-menu">
+                                                            <h6 class="dropdown-header">Transport Management</h6>
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${transport.id}"><i class="fa fa-eye"></i> View Details</a>
+                                                            <a class="dropdown-item" th:href="@{/edittransport/{id}(id=${transport.id}) }"><i class="fa fa-edit"></i> Edit</a>
+                                                            <a class="dropdown-item text-danger" th:href="@{/deletetransport/{id}(id=${transport.id}) }" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> Delete</a>
+                                                            <div class="dropdown-divider"></div>
+                                                            <h6 class="dropdown-header">Status & Availability</h6>
+                                                            <a class="dropdown-item" href="#" onclick="updateStatus(this)" th:data-id="${transport.id}"><i class="fa fa-refresh"></i> Update Status</a>
+                                                            <div class="dropdown-divider"></div>
+                                                            <h6 class="dropdown-header">Maintenance</h6>
+                                                            <a class="dropdown-item" href="#" onclick="assignMaintenance(this)" th:data-id="${transport.id}"><i class="fa fa-wrench"></i> Assign Maintenance</a>
+                                                            <a class="dropdown-item" href="#" onclick="viewMaintenanceHistory(this)" th:data-id="${transport.id}"><i class="fa fa-history"></i> Maintenance History</a>
+                                                            <a class="dropdown-item" href="#" onclick="addNote(this)" th:data-id="${transport.id}"><i class="fa fa-sticky-note"></i> Add Note</a>
+                                                            <div class="dropdown-divider"></div>
+                                                            <h6 class="dropdown-header">Record</h6>
+                                                            <a class="dropdown-item" href="#" onclick="archiveTransport(this)" th:data-id="${transport.id}"><i class="fa fa-archive"></i> Archive</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Add Transport Modal -->
+                                <div class="modal fade" id="addTransportModal" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Add Transport</h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-4">
+                                                            <label>Transport Type</label>
+                                                            <select class="form-control">
+                                                                <option>Car</option>
+                                                                <option>Bus</option>
+                                                                <option>Shuttle</option>
+                                                                <option>Taxi</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-4">
+                                                            <label>Provider</label>
+                                                            <input type="text" class="form-control" required>
+                                                        </div>
+                                                        <div class="form-group col-md-4">
+                                                            <label>Status</label>
+                                                            <select class="form-control">
+                                                                <option>Available</option>
+                                                                <option>In Use</option>
+                                                                <option>Maintenance</option>
+                                                                <option>Reserved</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-12">
+                                                            <label>Notes</label>
+                                                            <input type="text" class="form-control" placeholder="Details, driver, schedule...">
+                                                        </div>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-success">Add Transport</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Details Modal -->
+                                <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="detailsModalLabel">Transport Details</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body" id="modalDetailsBody">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Timeline & History</h6>
+                                                        <ul class="list-group mb-3" id="timelineList">
+                                                            <li class="list-group-item">Transport added</li>
+                                                            <li class="list-group-item">Maintenance scheduled</li>
+                                                            <li class="list-group-item">Used by guest</li>
+                                                            <li class="list-group-item">Cleaned</li>
+                                                        </ul>
+                                                        <h6>Notes & Tags</h6>
+                                                        <textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+                                                        <input class="form-control mb-2" placeholder="Tags (comma separated)">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Document Upload</h6>
+                                                        <input type="file" class="form-control mb-2" multiple>
+                                                        <div class="small text-muted">Attach maintenance reports, photos, or other documents.</div>
+                                                        <h6 class="mt-3">Audit Log</h6>
+                                                        <ul class="list-group" id="auditLogList">
+                                                            <li class="list-group-item">Created by Admin on 2025-08-01</li>
+                                                            <li class="list-group-item">Edited by Manager on 2025-08-02</li>
+                                                            <li class="list-group-item">Marked as maintenance on 2025-08-03</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Details Modal -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div th:insert="includes/footer :: footer"></div>
+        </footer>
+    </div>
+    <div th:insert="includes/settings :: settings"></div>
+    <div th:insert="includes/scripts :: scripts"></div>
+    <script>
+    // Export table to CSV
+    if (document.getElementById('exportCsvBtn')) {
+        document.getElementById('exportCsvBtn').addEventListener('click', function() {
+            var table = document.getElementById('transportTable');
+            var rows = Array.from(table.querySelectorAll('tr'));
+            var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+            var blob = new Blob([csv], { type: 'text/csv' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'transport.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+    }
+    // Bulk select logic
+    const selectAll = document.getElementById('selectAll');
+    const rowCheckboxes = document.getElementsByClassName('row-select');
+    function updateBulkButtons() {
+        const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+        if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+        if(document.getElementById('bulkArchive')) document.getElementById('bulkArchive').disabled = !checked;
+        if(document.getElementById('bulkMaintenance')) document.getElementById('bulkMaintenance').disabled = !checked;
+    }
+    if(selectAll) {
+        selectAll.addEventListener('change', function() {
+            Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+            updateBulkButtons();
+        });
+    }
+    Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+    // Dummy modal details loader
+    window.showDetails = function(el) {
+        // Show static advanced features UI in modal
+    }
+    // Dummy advanced actions
+    window.archiveTransport = function(el) { alert('Archive transport: ' + el.getAttribute('data-id')); };
+    window.assignMaintenance = function(el) { alert('Assign maintenance for transport: ' + el.getAttribute('data-id')); };
+    window.addNote = function(el) { alert('Add note for transport: ' + el.getAttribute('data-id')); };
+    document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+        alert('Bulk delete for selected transports!');
+    });
+    document.getElementById('bulkArchive') && document.getElementById('bulkArchive').addEventListener('click', function() {
+        alert('Bulk archive for selected transports!');
+    });
+    document.getElementById('bulkMaintenance') && document.getElementById('bulkMaintenance').addEventListener('click', function() {
+        alert('Bulk mark as maintenance for selected transports!');
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Hotel & Residence</title>
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        body { background: #e3f6f5; font-family: 'Quicksand', Arial, sans-serif; }
+        .navbar { background: #272343; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+        .navbar-brand { color: #ffd803 !important; font-weight: 700; }
+        .nav-link { color: #bae8e8 !important; font-weight: 500; }
+        .nav-link.btn { background: #ffd803; color: #272343 !important; border-radius: 20px; }
+        .hero-alt3 { background: linear-gradient(120deg, #bae8e8 0%, #ffd803 100%); color: #272343; padding: 80px 0 60px 0; text-align: center; }
+        .hero-alt3 h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+        .hero-alt3 p { font-size: 1.3rem; margin-bottom: 2rem; }
+        .hero-alt3 .btn { background: #272343; color: #ffd803; font-weight: 700; border-radius: 20px; }
+        .feature-section3 { background: #bae8e8; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 2rem; margin-bottom: 2rem; }
+        .feature-section3 h2 { color: #272343; font-weight: 700; margin-bottom: 1.5rem; }
+        .room-card-alt3 { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); overflow: hidden; background: #fff; }
+        .room-card-alt3 img { border-radius: 12px 12px 0 0; }
+        .room-card-alt3 .card-body { padding: 1.5rem; }
+        .room-card-alt3 .btn { background: #ffd803; color: #272343; border-radius: 20px; }
+        .amenity-pill3 { display: inline-block; background: #ffd803; color: #272343; border-radius: 20px; padding: 0.5rem 1.5rem; margin: 0.3rem; font-weight: 500; }
+        .testimonial-alt3 { background: #bae8e8; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 2rem; margin-bottom: 2rem; }
+        .testimonial-alt3 .author { font-weight: 700; color: #272343; }
+        .newsletter-alt3 { background: #272343; color: #ffd803; border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 2rem; }
+        .newsletter-alt3 input[type="email"] { max-width: 350px; margin: 0 auto 1rem auto; border-radius: 20px; }
+        .newsletter-alt3 .btn { background: #ffd803; color: #272343; border-radius: 20px; }
+        .footer-alt3 { background: #272343; color: #bae8e8; padding: 2rem 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="#"><i class="fa fa-hotel"></i> Delta Hotel</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+                <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+                <li class="nav-item"><a class="nav-link" href="#dining">Dining</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link btn px-3" href="#book">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero-alt3">
+        <h1>Bright, Modern, Welcoming</h1>
+        <p>Enjoy a fresh, vibrant stay at Delta Hotel & Residence. Your comfort, our priority.</p>
+        <a href="#book" class="btn btn-lg">Reserve Now</a>
+    </section>
+    <!-- Features -->
+    <section class="container feature-section3">
+        <h2 class="text-center">Our Highlights</h2>
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4"><i class="fa fa-sun fa-2x" style="color:#ffd803;"></i><div>Sunny Spaces</div></div>
+            <div class="col-md-3 col-6 mb-4"><i class="fa fa-swimmer fa-2x" style="color:#ffd803;"></i><div>Pool Access</div></div>
+            <div class="col-md-3 col-6 mb-4"><i class="fa fa-child fa-2x" style="color:#ffd803;"></i><div>Family Friendly</div></div>
+            <div class="col-md-3 col-6 mb-4"><i class="fa fa-leaf fa-2x" style="color:#ffd803;"></i><div>Green Spaces</div></div>
+        </div>
+    </section>
+    <!-- Featured Rooms -->
+    <section id="rooms" class="container py-5">
+        <h2 class="text-center mb-4">Our Rooms</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card room-card-alt3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Deluxe Room">
+                    <div class="card-body">
+                        <h5 class="card-title">Deluxe Room</h5>
+                        <p class="card-text">Bright decor, city view, king bed, and modern amenities.</p>
+                        <a href="#book" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card room-card-alt3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Suite">
+                    <div class="card-body">
+                        <h5 class="card-title">Executive Suite</h5>
+                        <p class="card-text">Spacious suite, living area, luxury bath, and complimentary breakfast.</p>
+                        <a href="#book" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card room-card-alt3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1504347538039-1e4ae3b7d8a7?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Family Room">
+                    <div class="card-body">
+                        <h5 class="card-title">Family Room</h5>
+                        <p class="card-text">Perfect for families, multiple beds, and kid-friendly amenities.</p>
+                        <a href="#book" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Amenities -->
+    <section id="amenities" class="container py-5 text-center">
+        <h2 class="mb-4">Amenities</h2>
+        <span class="amenity-pill3"><i class="fa fa-wifi"></i> Free WiFi</span>
+        <span class="amenity-pill3"><i class="fa fa-car"></i> Parking</span>
+        <span class="amenity-pill3"><i class="fa fa-utensils"></i> Restaurant</span>
+        <span class="amenity-pill3"><i class="fa fa-glass"></i> Bar</span>
+        <span class="amenity-pill3"><i class="fa fa-swimmer"></i> Pool</span>
+        <span class="amenity-pill3"><i class="fa fa-users"></i> Conference Rooms</span>
+    </section>
+    <!-- Testimonials -->
+    <section class="container py-5">
+        <h2 class="text-center mb-4">Guest Reviews</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="testimonial-alt3">
+                    <p>“Loved the bright colors and the pool! Great for families.”</p>
+                    <div class="author">- Mia L.</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="testimonial-alt3">
+                    <p>“Modern, clean, and welcoming. Will definitely return!”</p>
+                    <div class="author">- Noah P.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Newsletter -->
+    <section class="newsletter-alt3 container py-5">
+        <h2 class="mb-4">Join Our Community</h2>
+        <form class="form-inline justify-content-center">
+            <input type="email" class="form-control mb-2 mr-sm-2" placeholder="Enter your email">
+            <button type="submit" class="btn mb-2">Subscribe</button>
+        </form>
+    </section>
+    <!-- Footer -->
+    <footer class="footer-alt3">
+        <div>© 2025 Delta Hotel & Residence. All rights reserved.</div>
+    </footer>
+    <script src="/assets/js/jquery.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+</body>
+</html>

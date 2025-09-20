@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Guest History</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Guest History</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>History Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="history : ${guestHistories}">
+                    <td th:text="${history.id}"></td>
+                    <td th:text="${history.customer?.name}"></td>
+                    <td th:text="${history.historyDetails}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

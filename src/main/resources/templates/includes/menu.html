@@ -1,112 +1,255 @@
-
 <div class="menu-inner" th:fragment="menu">
-	<nav>
-		<ul class="metismenu" id="menu">
-			<li><a th:href="@{/dashboard}"><i class="ti-receipt"></i> <span th:text="${menu?.dashboard}">Dashboard</span></a></li>
-			<li><a th:href="@{/}"><i class="ti-layout"></i> <span th:text="${menu?.website}">Website</span></a></li>
-			<li><a th:href="@{/checkins}"><i class="ti-layout"></i> <span th:text="${menu?.chekins}">CheckIn</span></a></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-layout-sidebar-left"></i><span th:text="${menu?.guests}">Guests</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/customers}" th:text="${menu?.customers}">Customer</a></li>
-					<li><a th:href="@{/guesttypes}" th:text="${menu?.guesttypes}">Guest Types</a></li>
+   <nav>
+      <input type="text" id="menuSearch" placeholder="Search menu..." style="width: 95%; margin: 10px; padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+      <ul class="metismenu" id="menu">
 
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-pie-chart"></i><span th:text="${menu?.facilities}">Facilities</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/rooms}" th:text="${menu?.rooms}">Rooms</a></li>
-					<li><a th:href="@{/roomtypes}" th:text="${menu?.roomsTypes}">Room Types</a></li>
-					<li><a th:href="@{/amenities}" th:text="${menu?.amenities}">Amenity</a></li>
-					<li><a th:href="@{/beds}" th:text="${menu?.beds}">Beds</a></li>
-				
-				</ul></li>
-				
-				
-					<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-pie-chart"></i><span th:text="${menu?.orders}">Orders</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/extrabedrequest}" th:text="${menu?.extrabedorder}">Extra bed Orders</a></li>
-					<li><a th:href="@{/housekeepingrequest}" th:text="${menu?.housekeepingorder}">House Keeping Orders</a></li>
-					<li><a th:href="@{/foodrequest}" th:text="${menu?.foodorder}">Food Orders</a></li>
-					<li><a th:href="@{/laundryrequest}" th:text="${menu?.laundryorder}">Laundry Orders</a></li>
-				</ul></li>
-				
-				<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-pie-chart"></i><span th:text="${menu?.requests}">Requests</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/extrabedadminrequest}" th:text="${menu?.extrabedrequest}">Extra bed <span class="badge badge-danger" th:text="${extrabedorderNB}">0</span></a></li>
-					<li><a th:href="@{/housekeepingadminrequest}" th:text="${menu?.housekeepingrequest}">House Keeping <span class="badge badge-danger" th:text="${housekeepingorderNB}">0</span> </a></li>
-					<li><a th:href="@{/foodadminrequest}" th:text="${menu?.foodrequest}">Food  <span class="badge badge-danger" th:text="${foodorderNB}">0</span></a></li>
-					<li><a th:href="@{/laundryadminrequest}" th:text="${menu?.laundryrequest}">Laundry <span class="badge badge-danger" th:text="${laundryorderNB}">0</span> </a></li>
-				</ul></li>
-				
-				
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-palette"></i><span th:text="${menu?.foods}">Foods</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/foods}" th:text="${menu?.foods}">Food</a></li>
-					<li><a th:href="@{/foodcategories}" th:text="${menu?.foodcategories}">Food Category</a></li>
+         <!-- Property & Room Management -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-building"></i> <span>Property & Room Management</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/properties}"><i class="fa fa-home"></i> Properties</a></li>
+               <li><a th:href="@{/rooms}"><i class="fa fa-bed"></i> Rooms</a></li>
+               <li><a th:href="@{/roomtypes}"><i class="fa fa-th-large"></i> Room Types</a></li>
+               <li><a th:href="@{/dynamicpricing}"><i class="fa fa-line-chart"></i> Dynamic Pricing</a></li>
+               <li><a th:href="@{/availability-calendar}"><i class="fa fa-calendar"></i> Availability Calendar</a></li>
+            </ul>
+         </li>
 
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-slice"></i><span th:text="${menu?.employees}">Employees</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/employees}" th:text="${menu?.employees}">Employees</a></li>
-					<li><a th:href="@{/departements}" th:text="${menu?.departements}">Departement</a></li>
-					<li><a th:href="@{/designations}" th:text="${menu?.designations}">Designation</a></li>
-					<li><a th:href="@{/shifts}" th:text="${menu?.shifts}">Shift</a></li>
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-table"></i> <span th:text="${menu?.housekeeping}">House keping</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/housekeepingitems}" th:text="${menu?.housekeepingitems}">House Keeping Items</a></li>
-				</ul></li>
+         <!-- Guest & Front Office -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-user"></i> <span>Guest & Front Office</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/checkins}"><i class="fa fa-sign-in"></i> Check-In</a></li>
+               <li><a th:href="@{/latecheckout}"><i class="fa fa-clock-o"></i> Late Checkout</a></li>
+               <li><a th:href="@{/vipguests}"><i class="fa fa-star"></i> VIP Guests</a></li>
+               <li><a th:href="@{/guests}"><i class="fa fa-users"></i> Guest Profiles</a></li>
+               <li><a th:href="@{/corporate-bookings}"><i class="fa fa-briefcase"></i> Corporate/Group Bookings</a></li>
+               <li><a th:href="@{/registration-cards}"><i class="fa fa-id-card"></i> Digital Registration</a></li>
+               <li><a th:href="@{/guest-emails}"><i class="fa fa-envelope"></i> Pre/Post Stay Emails</a></li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="ti-layout-sidebar-left"></i> Guests</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/customers}">Customer</a></li>
+                     <li><a th:href="@{/guesttypes}">Guest Types</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
 
+         <!-- Reservations & Booking Engine -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-calendar-check-o"></i> <span>Reservations & Booking</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/booking-engine}"><i class="fa fa-globe"></i> Website Booking</a></li>
+               <li><a th:href="@{/ota-integration}"><i class="fa fa-exchange"></i> OTA/GDS Integration</a></li>
+               <li><a th:href="@{/real-time-sync}"><i class="fa fa-refresh"></i> Real-Time Sync</a></li>
+               <li><a th:href="@{/packages}"><i class="fa fa-gift"></i> Packages</a></li>
+               <li><a th:href="@{/mobile-booking}"><i class="fa fa-mobile"></i> Mobile Booking</a></li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="ti-pie-chart"></i> Orders</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/extrabedrequest}">Extra bed Orders</a></li>
+                     <li><a th:href="@{/housekeepingrequest}">House Keeping Orders</a></li>
+                     <li><a th:href="@{/foodrequest}">Food Orders</a></li>
+                     <li><a th:href="@{/laundryrequest}">Laundry Orders</a></li>
+                  </ul>
+               </li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="ti-pie-chart"></i> Requests</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/extrabedadminrequest}">Extra bed</a></li>
+                     <li><a th:href="@{/housekeepingadminrequest}">House Keeping</a></li>
+                     <li><a th:href="@{/foodadminrequest}">Food</a></li>
+                     <li><a th:href="@{/laundryadminrequest}">Laundry</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
 
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="ti-layers-alt"></i> <span th:text="${menu?.expenses}">Expenses</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/expenses}" th:text="${menu?.expenses}">Expenses</a></li>
-					<li><a th:href="@{/expensecategories}" th:text="${menu?.expensescategories}">Expense Category</a></li>
+         <!-- Billing, Payments & Accounting -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-credit-card"></i> <span>Billing & Payments</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/paymentgateway}"><i class="fa fa-credit-card-alt"></i> Payment Gateway</a></li>
+               <li><a th:href="@{/folios}"><i class="fa fa-file-text"></i> Folios</a></li>
+               <li><a th:href="@{/multi-currency}"><i class="fa fa-money"></i> Multi-Currency</a></li>
+               <li><a th:href="@{/accounting}"><i class="fa fa-calculator"></i> Accounting</a></li>
+               <li><a th:href="@{/tax-compliance}"><i class="fa fa-percent"></i> Tax Compliance</a></li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-credit-card"></i> Payment</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/payments}">Payment</a></li>
+                     <li><a th:href="@{/paymentmethods}">Payment Method</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
 
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-recycle"></i> <span th:text="${menu?.laundries}">Laundry </span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/laundryitems}" th:text="${menu?.laundryitems}">Laundry Items</a></li>
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-credit-card"></i> <span th:text="${menu?.payments}">Payment</span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/payments}" th:text="${menu?.payments}">Payment</a></li>
-					<li><a th:href="@{/paymentmethods}" th:text="${menu?.paymentmethods}">Payment Method</a></li>
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-desktop"></i> <span th:text="${menu?.cms}">CMS </span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/informationsadmin}" th:text="${menu?.informations}">Informations</a></li>
-					<li><a th:href="@{/blogsadmin}" th:text="${menu?.blogs}">Blog</a></li>
-					<li><a th:href="@{/blogcategoriesadmin}" th:text="${menu?.blogcategories}">Blog Categories</a></li>
-					<li><a th:href="@{/messagesadmin}" th:text="${menu?.messages}">Messages</a></li>
-					<li><a th:href="@{/offersadmin}" th:text="${menu?.offers}">Offers</a></li>
-					<li><a th:href="@{/galleries}" th:text="${menu?.galleries}">Gallery</a></li>
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-map"></i> <span th:text="${menu?.locations}">Location </span></a>
-				<ul class="collapse">
-					<li><a th:href="@{/cities}" th:text="${menu?.cities}">City</a></li>
-					<li><a th:href="@{/countries}" th:text="${menu?.countries}" >Country</a></li>
-				</ul></li>
-			<li><a href="javascript:void(0)" aria-expanded="true"><i
-					class="fa fa-users"></i> <span th:text="${menu?.users}">Users </span></a>
-				<ul class="collapse">
-				    <li><a th:href="@{/users}" th:text="${menu?.users}">Users</a></li>
-					<li><a th:href="@{/subscribers}" th:text="${menu?.subrcribers}">Subscribers</a></li>
-				</ul></li>
-			
-			<li><a th:href="@{/settings}"><i class="ti-receipt"></i> <span th:text="${menu?.settings}">Settings</span></a></li>
-            <li><a href="https://doc-delta-dev-software.herokuapp.com"><i class="ti-layout"></i> <span th:text="${menu?.documentation}">Documentation</span></a></li>
-		</ul>
-	</nav>
+         <!-- Housekeeping & Maintenance -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-broom"></i> <span>Housekeeping & Maintenance</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/roomcleaning}"><i class="fa fa-bed"></i> Room Cleaning</a></li>
+               <li><a th:href="@{/maintenance}"><i class="fa fa-wrench"></i> Maintenance</a></li>
+               <li><a th:href="@{/inventory}"><i class="fa fa-archive"></i> Inventory</a></li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-table"></i> Housekeeping</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/housekeepingitems}">House Keeping Items</a></li>
+                  </ul>
+               </li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-recycle"></i> Laundry</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/laundryitems}">Laundry Items</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+
+         <!-- Restaurant, Bar, Spa, Shop, Conference, Transport -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-cutlery"></i> <span>Restaurant & Services</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/restaurant}"><i class="fa fa-cutlery"></i> Restaurant</a></li>
+               <li><a th:href="@{/bar}"><i class="fa fa-glass"></i> Bar</a></li>
+               <li><a th:href="@{/spa}"><i class="fa fa-heartbeat"></i> Spa & Wellness</a></li>
+               <li><a th:href="@{/shop}"><i class="fa fa-shopping-bag"></i> Shop</a></li>
+               <li><a th:href="@{/conference}"><i class="fa fa-users"></i> Conference Rooms</a></li>
+               <li><a th:href="@{/parking}"><i class="fa fa-car"></i> Parking</a></li>
+               <li><a th:href="@{/transport}"><i class="fa fa-bus"></i> Transport</a></li>
+            </ul>
+         </li>
+
+         <!-- Staff & Role Management -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-users"></i> <span>Staff & Roles</span></a>
+            <ul class="collapse">
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="ti-slice"></i> Employees</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/employees}">Employees</a></li>
+                     <li><a th:href="@{/departements}">Departement</a></li>
+                     <li><a th:href="@{/designations}">Designation</a></li>
+                     <li><a th:href="@{/shifts}">Shift</a></li>
+                  </ul>
+               </li>
+               <li><a th:href="@{/roles}"><i class="fa fa-lock"></i> Role Management</a></li>
+               <li><a th:href="@{/staff-scheduling}"><i class="fa fa-calendar"></i> Scheduling</a></li>
+               <li><a th:href="@{/attendance}"><i class="fa fa-clock-o"></i> Attendance</a></li>
+               <li><a th:href="@{/payroll}"><i class="fa fa-money"></i> Payroll</a></li>
+               <li><a th:href="@{/internal-messaging}"><i class="fa fa-comments"></i> Messaging</a></li>
+               <li><a th:href="@{/performance}"><i class="fa fa-bar-chart"></i> Performance</a></li>
+            </ul>
+         </li>
+
+         <!-- CRM & Guest Engagement -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-address-card"></i> <span>CRM & Engagement</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/crm}"><i class="fa fa-address-card"></i> CRM & Loyalty</a></li>
+               <li><a th:href="@{/loyalty-program}"><i class="fa fa-star"></i> Loyalty Program</a></li>
+               <li><a th:href="@{/marketing}"><i class="fa fa-envelope"></i> Marketing Automation</a></li>
+               <li><a th:href="@{/guest-app}"><i class="fa fa-mobile"></i> Guest App</a></li>
+               <li><a th:href="@{/push-notifications}"><i class="fa fa-bell"></i> Push Notifications</a></li>
+               <li><a th:href="@{/feedback}"><i class="fa fa-comments"></i> Feedback & Reputation</a></li>
+            </ul>
+         </li>
+
+         <!-- Analytics & Reporting -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-bar-chart"></i> <span>Analytics & Reporting</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/dashboard}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+               <li><a th:href="@{/ai-dashboard}"><i class="fa fa-magic"></i> AI Dashboard</a></li>
+               <li><a th:href="@{/ai-chatbot}"><i class="fa fa-comments-o"></i> AI Chatbot</a></li>
+               <li><a th:href="@{/ai-recommendations}"><i class="fa fa-lightbulb-o"></i> AI Recommendations</a></li>
+               <li><a th:href="@{/ai-forecast}"><i class="fa fa-area-chart"></i> AI Forecasting</a></li>
+               <li><a th:href="@{/forecasting}"><i class="fa fa-area-chart"></i> Forecasting</a></li>
+               <li><a th:href="@{/financial-reports}"><i class="fa fa-file-text"></i> Financial Reports</a></li>
+               <li><a th:href="@{/staff-reports}"><i class="fa fa-users"></i> Staff Reports</a></li>
+               <li><a th:href="@{/data-export}"><i class="fa fa-download"></i> Data Export</a></li>
+            </ul>
+         </li>
+
+         <!-- Premium Integrations -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-plug"></i> <span>Premium Integrations</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/integrations}"><i class="fa fa-plug"></i> Integrations</a></li>
+               <li><a th:href="@{/smart-locks}"><i class="fa fa-key"></i> Smart Locks</a></li>
+               <li><a th:href="@{/self-service-kiosk}"><i class="fa fa-desktop"></i> Self-Service Kiosk</a></li>
+               <li><a th:href="@{/chatbot}"><i class="fa fa-comments-o"></i> Chatbot</a></li>
+               <li><a th:href="@{/travel-apis}"><i class="fa fa-plane"></i> Travel APIs</a></li>
+               <li><a th:href="@{/cloud-backup}"><i class="fa fa-cloud"></i> Cloud Backup</a></li>
+            </ul>
+         </li>
+
+         <!-- CMS & Content -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-desktop"></i> <span>CMS & Content</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/informationsadmin}">Informations</a></li>
+               <li><a th:href="@{/blogsadmin}">Blog</a></li>
+               <li><a th:href="@{/blogcategoriesadmin}">Blog Categories</a></li>
+               <li><a th:href="@{/messagesadmin}">Messages</a></li>
+               <li><a th:href="@{/offersadmin}">Offers</a></li>
+               <li><a th:href="@{/galleries}">Gallery</a></li>
+            </ul>
+         </li>
+
+         <!-- Location & Users -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-map"></i> <span>Location & Users</span></a>
+            <ul class="collapse">
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-map"></i> Location</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/cities}">City</a></li>
+                     <li><a th:href="@{/countries}">Country</a></li>
+                  </ul>
+               </li>
+               <li>
+                  <a href="javascript:void(0)" aria-expanded="true"><i class="fa fa-users"></i> Users</a>
+                  <ul class="collapse">
+                     <li><a th:href="@{/users}">Users</a></li>
+                     <li><a th:href="@{/subscribers}">Subscribers</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+
+         <!-- Expenses -->
+         <li>
+            <a href="javascript:void(0)" aria-expanded="true"><i class="ti-layers-alt"></i> <span>Expenses</span></a>
+            <ul class="collapse">
+               <li><a th:href="@{/expenses}">Expenses</a></li>
+               <li><a th:href="@{/expensecategories}">Expense Category</a></li>
+            </ul>
+         </li>
+
+         <!-- Settings & Documentation -->
+         <li><a th:href="@{/settings}"><i class="ti-receipt"></i> <span>Settings</span></a></li>
+         <!-- <li><a href="https://doc-delta-dev-software.herokuapp.com"><i class="ti-layout"></i> <span>Documentation</span></a></li> -->
+
+         <!-- Profile & Logout -->
+         <!-- <li><a th:href="@{/profile}"><i class="fa fa-user-circle"></i> <span>Profile</span></a></li>
+         <li><a th:href="@{/logout}"><i class="fa fa-sign-out"></i> <span>Logout</span></a></li> -->
+      </ul>
+      <script>
+         document.getElementById('menuSearch').addEventListener('keyup', function() {
+            var filter = this.value.toLowerCase();
+            var menu = document.getElementById('menu');
+            var items = menu.getElementsByTagName('li');
+            for (var i = 0; i < items.length; i++) {
+               var text = items[i].innerText.toLowerCase();
+               if (text.indexOf(filter) > -1) {
+                  items[i].style.display = '';
+               } else {
+                  items[i].style.display = 'none';
+               }
+            }
+         });
+      </script>
+   </nav>
 </div>

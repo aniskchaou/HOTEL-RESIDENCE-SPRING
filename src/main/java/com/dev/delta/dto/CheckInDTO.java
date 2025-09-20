@@ -1,5 +1,7 @@
+
 package com.dev.delta.dto;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,29 +31,183 @@ public class CheckInDTO implements DTO {
 
 	@Override
 	public void populate() {
-		Date dt = new Date();
-		  dt.setMonth(11);
-		Date dt2 = new Date();
-		dt2.setMonth(12);
+	LocalDate dt = LocalDate.now().withMonth(12); // December
+	LocalDate dt2 = LocalDate.now().withMonth(1).plusYears(1); // January next year
 
-		checkIn.setCheckIn(dt.toString());
-		checkIn.setCheckOut(dt2.toString());
-		checkIn.setCity(city);
-		checkIn.setCountry(country);
-		checkIn.setFullname(faker.name().fullName());
-		checkIn.setEmail(faker.internet().emailAddress());
-		checkIn.setRoom(room);
-		checkIn.setGuestType(guestType1);
-		checkIn.setCutomer(customer);
-		checkIn.setStatus("CheckIn");
-		checkIn.setPaymentStatus("Paid");
-		checkIn.setMobile(faker.phoneNumber().cellPhone().toString());
-		checkIn.setAddress(faker.address().streetName());
-		checkInService.save(checkIn);
+
+	// Main check-in
+	checkIn.setCheckIn(dt);
+	checkIn.setCheckOut(dt2);
+	checkIn.setCity(city);
+	checkIn.setCountry(country);
+	checkIn.setFullName(faker.name().fullName());
+	checkIn.setEmail(faker.internet().emailAddress());
+	checkIn.setRoom(room);
+	checkIn.setGuestType(guestType1);
+	checkIn.setCustomer(customer);
+	checkIn.setStatus("CheckIn");
+	checkIn.setPaymentStatus("Paid");
+	checkIn.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn.setAddress(faker.address().streetName());
+	checkInService.save(checkIn);
+
+	// Additional check-ins with different data
+	checkIn1.setCheckIn(dt);
+	checkIn1.setCheckOut(dt2);
+	checkIn1.setCity(city);
+	checkIn1.setCountry(country);
+	checkIn1.setFullName(faker.name().fullName());
+	checkIn1.setEmail(faker.internet().emailAddress());
+	checkIn1.setRoom(room1);
+	checkIn1.setGuestType(guestType2);
+	checkIn1.setCustomer(customer2);
+	checkIn1.setStatus("CheckedOut");
+	checkIn1.setPaymentStatus("Unpaid");
+	checkIn1.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn1.setAddress(faker.address().streetName());
+	checkInService.save(checkIn1);
+
+	checkIn2.setCheckIn(dt);
+	checkIn2.setCheckOut(dt2);
+	checkIn2.setCity(city);
+	checkIn2.setCountry(country);
+	checkIn2.setFullName(faker.name().fullName());
+	checkIn2.setEmail(faker.internet().emailAddress());
+	checkIn2.setRoom(room2);
+	checkIn2.setGuestType(guestType1);
+	checkIn2.setCustomer(customer);
+	checkIn2.setStatus("Pending");
+	checkIn2.setPaymentStatus("Paid");
+	checkIn2.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn2.setAddress(faker.address().streetName());
+	checkInService.save(checkIn2);
+
+	checkIn3.setCheckIn(dt);
+	checkIn3.setCheckOut(dt2);
+	checkIn3.setCity(city);
+	checkIn3.setCountry(country);
+	checkIn3.setFullName(faker.name().fullName());
+	checkIn3.setEmail(faker.internet().emailAddress());
+	checkIn3.setRoom(room3);
+	checkIn3.setGuestType(guestType2);
+	checkIn3.setCustomer(customer2);
+	checkIn3.setStatus("CheckIn");
+	checkIn3.setPaymentStatus("Paid");
+	checkIn3.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn3.setAddress(faker.address().streetName());
+	checkInService.save(checkIn3);
+
+	checkIn4.setCheckIn(dt);
+	checkIn4.setCheckOut(dt2);
+	checkIn4.setCity(city);
+	checkIn4.setCountry(country);
+	checkIn4.setFullName(faker.name().fullName());
+	checkIn4.setEmail(faker.internet().emailAddress());
+	checkIn4.setRoom(room4);
+	checkIn4.setGuestType(guestType1);
+	checkIn4.setCustomer(customer);
+	checkIn4.setStatus("CheckedOut");
+	checkIn4.setPaymentStatus("Unpaid");
+	checkIn4.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn4.setAddress(faker.address().streetName());
+	checkInService.save(checkIn4);
+
+	checkIn5.setCheckIn(dt);
+	checkIn5.setCheckOut(dt2);
+	checkIn5.setCity(city);
+	checkIn5.setCountry(country);
+	checkIn5.setFullName(faker.name().fullName());
+	checkIn5.setEmail(faker.internet().emailAddress());
+	checkIn5.setRoom(room5);
+	checkIn5.setGuestType(guestType2);
+	checkIn5.setCustomer(customer2);
+	checkIn5.setStatus("Pending");
+	checkIn5.setPaymentStatus("Paid");
+	checkIn5.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn5.setAddress(faker.address().streetName());
+	checkInService.save(checkIn5);
+
+
+
+		// Even more check-ins for richer data
+	checkIn6.setCheckIn(dt);
+	checkIn6.setCheckOut(dt2);
+	checkIn6.setCity(city);
+	checkIn6.setCountry(country);
+	checkIn6.setFullName(faker.name().fullName());
+	checkIn6.setEmail(faker.internet().emailAddress());
+	checkIn6.setRoom(room1);
+	checkIn6.setGuestType(guestType1);
+	checkIn6.setCustomer(customer);
+	checkIn6.setStatus("CheckIn");
+	checkIn6.setPaymentStatus("Paid");
+	checkIn6.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn6.setAddress(faker.address().streetName());
+	checkInService.save(checkIn6);
+
+	checkIn7.setCheckIn(dt);
+	checkIn7.setCheckOut(dt2);
+	checkIn7.setCity(city);
+	checkIn7.setCountry(country);
+	checkIn7.setFullName(faker.name().fullName());
+	checkIn7.setEmail(faker.internet().emailAddress());
+	checkIn7.setRoom(room2);
+	checkIn7.setGuestType(guestType2);
+	checkIn7.setCustomer(customer2);
+	checkIn7.setStatus("CheckedOut");
+	checkIn7.setPaymentStatus("Unpaid");
+	checkIn7.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn7.setAddress(faker.address().streetName());
+	checkInService.save(checkIn7);
+
+	checkIn8.setCheckIn(dt);
+	checkIn8.setCheckOut(dt2);
+	checkIn8.setCity(city);
+	checkIn8.setCountry(country);
+	checkIn8.setFullName(faker.name().fullName());
+	checkIn8.setEmail(faker.internet().emailAddress());
+	checkIn8.setRoom(room3);
+	checkIn8.setGuestType(guestType1);
+	checkIn8.setCustomer(customer);
+	checkIn8.setStatus("Pending");
+	checkIn8.setPaymentStatus("Paid");
+	checkIn8.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn8.setAddress(faker.address().streetName());
+	checkInService.save(checkIn8);
+
+	checkIn9.setCheckIn(dt);
+	checkIn9.setCheckOut(dt2);
+	checkIn9.setCity(city);
+	checkIn9.setCountry(country);
+	checkIn9.setFullName(faker.name().fullName());
+	checkIn9.setEmail(faker.internet().emailAddress());
+	checkIn9.setRoom(room4);
+	checkIn9.setGuestType(guestType2);
+	checkIn9.setCustomer(customer2);
+	checkIn9.setStatus("CheckIn");
+	checkIn9.setPaymentStatus("Paid");
+	checkIn9.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn9.setAddress(faker.address().streetName());
+	checkInService.save(checkIn9);
+
+	checkIn10.setCheckIn(dt);
+	checkIn10.setCheckOut(dt2);
+	checkIn10.setCity(city);
+	checkIn10.setCountry(country);
+	checkIn10.setFullName(faker.name().fullName());
+	checkIn10.setEmail(faker.internet().emailAddress());
+	checkIn10.setRoom(room5);
+	checkIn10.setGuestType(guestType1);
+	checkIn10.setCustomer(customer);
+	checkIn10.setStatus("CheckedOut");
+	checkIn10.setPaymentStatus("Unpaid");
+	checkIn10.setPhone(faker.phoneNumber().cellPhone().toString());
+	checkIn10.setAddress(faker.address().streetName());
+	checkInService.save(checkIn10);
 
 		Notification notification = new Notification();
 		notification.setDate(new Date().toString());
-		notification.setName("New checkin added by " + checkIn.getFullname());
+		notification.setName("New checkin added by " + checkIn.getFullName());
 		notificationRepository.save(notification);
 
 		Invoice invoice = new Invoice();
@@ -65,7 +221,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n.setCheckOutI18n("Check Out");
 		checkInI18n.setCityI18n("City");
 		checkInI18n.setCountryI18n("Country");
-		checkInI18n.setFullnameI18n("Fullname");
+		//checkInI18n.setFullNameI18n("Fullname");
 		checkInI18n.setEmailI18n("Email");
 		checkInI18n.setRoomI18n("Room");
 		checkInI18n.setGuestTypeI18n("Guest Type");
@@ -112,14 +268,14 @@ public class CheckInDTO implements DTO {
 				+ "										the contact form.");
 		checkInI18n.setKidsI18n("Kids");
 		checkInI18n.setAdultsI18n("Adults");
-		checkInI18n.setMobileI18n("Mobile");
+		//checkInI18n.setPhoneI18n("Mobile");
 		checkInI18nRepository.save(checkInI18n);
 
 		checkInI18n2.setCheckInI18n("Einchecken");
 		checkInI18n2.setCheckOutI18n("Auschecken");
 		checkInI18n2.setCityI18n("Stadt");
 		checkInI18n2.setCountryI18n("Land");
-		checkInI18n2.setFullnameI18n("Vollständiger Name");
+		//checkInI18n2.setFullNameI18n("Vollständiger Name");
 		checkInI18n2.setEmailI18n("Email");
 		checkInI18n2.setRoomI18n("Zimmer");
 		checkInI18n2.setGuestTypeI18n("Kundentyp");
@@ -131,7 +287,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n2.setGetAllTitleI18n("Buchungen");
 		checkInI18n2.setStatusI18n("Check Out");
 		checkInI18n2.setPaymentStatusI18n("Zahlungsstatus");
-		checkInI18n2.setMobileI18n("Telefon");
+		//checkInI18n2.setPhoneI18n("Telefon");
 		checkInI18n2.setAddressI18n("Anschrift");
 		checkInI18n2.setAdultsI18n("Erwachsene");
 		checkInI18n2.setKidsI18n("Kinder");
@@ -166,14 +322,14 @@ public class CheckInDTO implements DTO {
 		checkInI18n2.setAddressI18n("Anschrift");
 		checkInI18n2.setKidsI18n("Kinder");
 		checkInI18n2.setAdultsI18n("Erwachsene");
-		checkInI18n2.setMobileI18n("Mobiltelefon");
+		//checkInI18n2.setPhoneI18n("Mobiltelefon");
 		checkInI18nRepository.save(checkInI18n2);
 
 		checkInI18n3.setCheckInI18n("وصول");
 		checkInI18n3.setCheckOutI18n("مغادرة");
 		checkInI18n3.setCityI18n("مدينة");
 		checkInI18n3.setCountryI18n("دولة");
-		checkInI18n3.setFullnameI18n("الاسم بالكامل");
+		//checkInI18n3.setFullNameI18n("الاسم بالكامل");
 		checkInI18n3.setEmailI18n("بريد الالكتروني");
 		checkInI18n3.setRoomI18n("غرفة");
 		checkInI18n3.setGuestTypeI18n("نوع الضيف");
@@ -218,7 +374,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n3.setAddressI18n("عنوان");
 		checkInI18n3.setKidsI18n("أطفال");
 		checkInI18n3.setAdultsI18n("الكبار");
-		checkInI18n3.setMobileI18n("التليفون المحمول");
+		//checkInI18n3.setPhoneI18n("التليفون المحمول");
 
 		checkInI18nRepository.save(checkInI18n3);
 
@@ -226,7 +382,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n4.setCheckOutI18n("Salida");
 		checkInI18n4.setCityI18n("Ciudad");
 		checkInI18n4.setCountryI18n("País");
-		checkInI18n4.setFullnameI18n("Nombre completo");
+		//checkInI18n4.setFullNameI18n("Nombre completo");
 		checkInI18n4.setEmailI18n("Correo electrónico");
 		checkInI18n4.setRoomI18n("Habitación");
 		checkInI18n4.setGuestTypeI18n("Tipo de invitado");
@@ -270,7 +426,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n4.setAddressI18n("Dirección");
 		checkInI18n4.setKidsI18n("Niños");
 		checkInI18n4.setAdultsI18n("Adultos");
-		checkInI18n4.setMobileI18n("Móvil");
+		//checkInI18n4.setPhoneI18n("Móvil");
 
 		checkInI18nRepository.save(checkInI18n4);
 
@@ -278,7 +434,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n.setCheckOutI18n("Extraire");
 		checkInI18n5.setCityI18n("Ville");
 		checkInI18n5.setCountryI18n("Pays");
-		checkInI18n5.setFullnameI18n("Fullname");
+		//checkInI18n5.setFullNameI18n("Fullname");
 		checkInI18n5.setEmailI18n("E-mail");
 		checkInI18n5.setRoomI18n("Chambre");
 		checkInI18n5.setGuestTypeI18n("Type d'invité");
@@ -325,7 +481,7 @@ public class CheckInDTO implements DTO {
 		checkInI18n5.setAddressI18n("Adresse");
 		checkInI18n5.setKidsI18n("Enfants");
 		checkInI18n5.setAdultsI18n("Adultes");
-		checkInI18n5.setMobileI18n("Téléphone");
+		//checkInI18n5.setPhoneI18n("Téléphone");
 		checkInI18nRepository.save(checkInI18n5);
 	}
 

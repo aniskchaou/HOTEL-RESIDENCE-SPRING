@@ -1,0 +1,258 @@
+
+<!doctype html>
+<html class="no-js" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Room Cleaning List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/metisMenu.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/default-css.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
+</head>
+<body>
+    <div class="page-container">
+        <div class="sidebar-menu">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <a th:href="@{/}"><img src="assets/images/icon/logo.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="main-menu">
+                <div th:insert="includes/menu :: menu"></div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-sm-8 clearfix">
+                        <div class="nav-btn pull-left">
+                            <span></span> <span></span> <span></span>
+                        </div>
+                        <div class="search-box pull-left">
+                            <form action="#">
+                                <input type="text" name="search" placeholder="Search..." required> <i class="ti-search"></i>
+                            </form>
+                        </div>
+                    </div>
+                    <span class="col-md-6 col-sm-4 clearfix" th:insert="includes/notification_bar :: notification_bar"></span>
+                </div>
+            </div>
+            <div class="page-title-area">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <div class="breadcrumbs-area clearfix">
+                            <h4 class="page-title pull-left">Room Cleaning List</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 clearfix">
+                        <div th:insert="includes/usermenu :: usermenu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content-inner">
+                <div class="row">
+                    <div class="col-12 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="filter-bar" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+                                    <input type="text" id="searchInput" class="form-control form-control-sm d-inline-block w-auto mx-1" placeholder="Search...">
+                                    <label>Status:
+                                        <select id="statusFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Completed">Completed</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Scheduled">Scheduled</option>
+                                        </select>
+                                    </label>
+                                    <label>Cleaner:
+                                        <input type="text" id="cleanerFilter" class="form-control form-control-sm d-inline-block w-auto mx-1" placeholder="Cleaner name">
+                                    </label>
+                                    <button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                                    <button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                                </div>
+                                <div class="bulk-actions mb-2">
+                                    <button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+                                    <button class="btn btn-info btn-xs" id="bulkArchive" disabled>Bulk Archive</button>
+                                    <button class="btn btn-secondary btn-xs" id="bulkSchedule" disabled>Mark as Scheduled</button>
+                                </div>
+                                <h4 class="header-title">
+                                    <a th:href="@{/add-roomcleaning}" type="button" class="btn btn-rounded btn-success mb-3">Create</a>
+                                </h4>
+                                <div class="data-tables">
+                                    <table id="dataTable" class="text-center">
+                                        <thead class="bg-light text-capitalize">
+                                            <tr>
+                                                <th><input type="checkbox" id="selectAll"></th>
+                                                <th>ID</th>
+                                                <th>Room No</th>
+                                                <th>Cleaner</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="item:${roomCleanings}">
+                                                <td><input type="checkbox" class="row-select"></td>
+                                                <td th:text="${item?.id}"></td>
+                                                <td th:text="${item?.room?.number}"></td>
+                                                <td th:text="${item?.employee?.name}"></td>
+                                                <td th:text="${item?.cleaningDate}"></td>
+                                                <td><span class="badge badge-info" th:text="${item?.status}"></span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                                        <div class="dropdown-menu">
+                                                            <!-- Cleaning Task Management -->
+                                                            <h6 class="dropdown-header">Cleaning Task</h6>
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${item.id}"><i class="fa fa-eye"></i> View Details</a>
+                                                            <a class="dropdown-item" th:href="@{/editroomcleaning/{id}(id=${item.id}) }"><i class="fa fa-edit"></i> Edit Task</a>
+                                                            <a class="dropdown-item" href="#" onclick="rescheduleCleaning(this)" th:data-id="${item.id}"><i class="fa fa-calendar"></i> Reschedule</a>
+                                                            <a class="dropdown-item" href="#" onclick="assignCleaner(this)" th:data-id="${item.id}"><i class="fa fa-user"></i> Assign Cleaner</a>
+                                                            <a class="dropdown-item" href="#" onclick="markCompleted(this)" th:data-id="${item.id}"><i class="fa fa-check-circle"></i> Mark as Completed</a>
+                                                            <a class="dropdown-item" href="#" onclick="markPending(this)" th:data-id="${item.id}"><i class="fa fa-clock-o"></i> Mark as Pending</a>
+                                                            <div class="dropdown-divider"></div>
+
+                                                            <!-- Documentation & Reporting -->
+                                                            <h6 class="dropdown-header">Documentation</h6>
+                                                            <a class="dropdown-item" href="#" onclick="uploadReport(this)" th:data-id="${item.id}"><i class="fa fa-upload"></i> Upload Report/Photos</a>
+                                                            <a class="dropdown-item" href="#" onclick="downloadReport(this)" th:data-id="${item.id}"><i class="fa fa-download"></i> Download Report</a>
+                                                            <a class="dropdown-item" href="#" onclick="addNote(this)" th:data-id="${item.id}"><i class="fa fa-sticky-note"></i> Add Note/Tags</a>
+                                                            <div class="dropdown-divider"></div>
+
+                                                            <!-- Staff & Workflow -->
+                                                            <h6 class="dropdown-header">Staff & Workflow</h6>
+                                                            <a class="dropdown-item" href="#" onclick="sendReminder(this)" th:data-id="${item.id}"><i class="fa fa-bell"></i> Send Reminder to Cleaner</a>
+                                                            <a class="dropdown-item" href="#" onclick="reassignTask(this)" th:data-id="${item.id}"><i class="fa fa-exchange"></i> Reassign Task</a>
+                                                            <a class="dropdown-item" href="#" onclick="escalateTask(this)" th:data-id="${item.id}"><i class="fa fa-exclamation-triangle"></i> Escalate to Supervisor</a>
+                                                            <div class="dropdown-divider"></div>
+
+                                                            <!-- Record Management -->
+                                                            <h6 class="dropdown-header">Record</h6>
+                                                            <a class="dropdown-item" href="#" onclick="archiveCleaning(this)" th:data-id="${item.id}"><i class="fa fa-archive"></i> Archive</a>
+                                                            <a class="dropdown-item text-danger" th:href="@{/deleteroomcleaning/{id}(id=${item.id}) }" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> Delete</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div th:insert="includes/footer :: footer"></div>
+        </footer>
+    </div>
+    <div th:insert="includes/settings :: settings"></div>
+    <div th:insert="includes/scripts :: scripts"></div>
+    <script>
+    // Export table to CSV
+    if (document.getElementById('exportCsvBtn')) {
+        document.getElementById('exportCsvBtn').addEventListener('click', function() {
+            var table = document.getElementById('dataTable');
+            var rows = Array.from(table.querySelectorAll('tr'));
+            var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+            var blob = new Blob([csv], { type: 'text/csv' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'roomcleaning.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+    }
+    // Bulk select logic
+    const selectAll = document.getElementById('selectAll');
+    const rowCheckboxes = document.getElementsByClassName('row-select');
+    function updateBulkButtons() {
+        const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+        if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+        if(document.getElementById('bulkArchive')) document.getElementById('bulkArchive').disabled = !checked;
+        if(document.getElementById('bulkSchedule')) document.getElementById('bulkSchedule').disabled = !checked;
+    }
+    if(selectAll) {
+        selectAll.addEventListener('change', function() {
+            Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+            updateBulkButtons();
+        });
+    }
+    Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+    // Dummy modal details loader
+    window.showDetails = function(el) {
+        // Show static advanced features UI in modal
+    }
+    // Dummy advanced actions
+    window.archiveCleaning = function(el) { alert('Archive cleaning: ' + el.getAttribute('data-id')); };
+    window.markScheduled = function(el) { alert('Mark cleaning as scheduled: ' + el.getAttribute('data-id')); };
+    window.addNote = function(el) { alert('Add note for cleaning: ' + el.getAttribute('data-id')); };
+    document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+        alert('Bulk delete for selected cleanings!');
+    });
+    document.getElementById('bulkArchive') && document.getElementById('bulkArchive').addEventListener('click', function() {
+        alert('Bulk archive for selected cleanings!');
+    });
+    document.getElementById('bulkSchedule') && document.getElementById('bulkSchedule').addEventListener('click', function() {
+        alert('Bulk mark as scheduled for selected cleanings!');
+    });
+    </script>
+    <!-- Details Modal -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsModalLabel">Room Cleaning Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modalDetailsBody">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Timeline & History</h6>
+                            <ul class="list-group mb-3" id="timelineList">
+                                <li class="list-group-item">Cleaning scheduled</li>
+                                <li class="list-group-item">Cleaning started</li>
+                                <li class="list-group-item">Cleaning completed</li>
+                            </ul>
+                            <h6>Notes & Tags</h6>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+                            <input class="form-control mb-2" placeholder="Tags (comma separated)">
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Document Upload</h6>
+                            <input type="file" class="form-control mb-2" multiple>
+                            <div class="small text-muted">Attach cleaning reports, photos, or other documents.</div>
+                            <h6 class="mt-3">Audit Log</h6>
+                            <ul class="list-group" id="auditLogList">
+                                <li class="list-group-item">Created by Admin on 2025-08-01</li>
+                                <li class="list-group-item">Edited by Manager on 2025-08-02</li>
+                                <li class="list-group-item">Marked as completed on 2025-08-03</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

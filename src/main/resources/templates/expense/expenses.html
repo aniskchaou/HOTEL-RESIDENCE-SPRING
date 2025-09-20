@@ -4,184 +4,296 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="x-ua-compatible" content="ie=edge">
-<title th:text="${itemI18n?.getAllTitleI18n}">Amenities</title>
+<title th:text="${itemI18n?.getAllTitleI18n}">Expenses</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="shortcut icon" type="image/png"
-	href="assets/images/icon/favicon.ico">
+<link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
 <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 <link rel="stylesheet" href="assets/css/font-awesome.min.css">
 <link rel="stylesheet" href="assets/css/themify-icons.css">
 <link rel="stylesheet" href="assets/css/metisMenu.css">
 <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
 <link rel="stylesheet" href="assets/css/slicknav.min.css">
-<!-- amcharts css -->
-<link rel="stylesheet"
-	href="https://www.amcharts.com/lib/3/plugins/export/export.css"
-	type="text/css" media="all" />
-<!-- Start datatable css -->
-<link rel="stylesheet" type="text/css"
-	href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
-<link rel="stylesheet" type="text/css"
-	href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
-<link rel="stylesheet" type="text/css"
-	href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
-<link rel="stylesheet" type="text/css"
-	href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
-<!-- style css -->
+<link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
 <link rel="stylesheet" href="assets/css/typography.css">
 <link rel="stylesheet" href="assets/css/default-css.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
-<!-- modernizr css -->
 <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
 </head>
 
 <body>
-	<!--[if lt IE 8]>
-            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-	<!-- preloader area start -->
-	<div id="preloader">
-		<div class="loader"></div>
-	</div>
-	<!-- preloader area end -->
-	<!-- page container area start -->
-	<div class="page-container">
-		<!-- sidebar menu area start -->
-		<div class="sidebar-menu">
-			<div class="sidebar-header">
-				<div class="logo">
-					<a th:href="@{/}"><img src="assets/images/icon/logo.png"
-						alt="logo"></a>
-				</div>
-			</div>
-			<div class="main-menu">
-				<div
-					th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='ADMIN'}"
-					th:insert="includes/menu :: menu"></div>
-				<div
-					th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='CLIENT'}"
-					th:insert="includes/menu_client :: menu_client"></div>
-				<div
-					th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='RECEPTION'}"
-					th:insert="includes/menu_reception :: menu_reception"></div>
-			</div>
-		</div>
-		<!-- sidebar menu area end -->
-		<!-- main content area start -->
-		<div class="main-content">
-			<!-- header area start -->
-			<div class="header-area">
-				<div class="row align-items-center">
-					<!-- nav and search button -->
-					<div class="col-md-6 col-sm-8 clearfix">
-						<div class="nav-btn pull-left">
-							<span></span> <span></span> <span></span>
-						</div>
-						<div class="search-box pull-left">
-							<form action="#">
-								<input type="text" name="search" placeholder="Search..."
-									required> <i class="ti-search"></i>
-							</form>
-						</div>
-					</div>
-					<!-- profile info & task notification -->
-					<span class="col-md-6 col-sm-4 clearfix"
-						th:insert="includes/notification_bar :: notification_bar"></span>
-				</div>
-			</div>
-			<!-- header area end -->
-			<!-- page title area start -->
-			<div class="page-title-area">
-				<div class="row align-items-center">
-					<div class="col-sm-6">
-						<div class="breadcrumbs-area clearfix">
-							<h4 class="page-title pull-left"
-								th:text="${itemI18n?.getAllTitleI18n}">Subscribers</h4>
-
-						</div>
-					</div>
-					<div class="col-sm-6 clearfix">
-						<div th:insert="includes/usermenu :: usermenu"></div>
-					</div>
-				</div>
-			</div>
-			<!-- page title area end -->
-			<div class="main-content-inner">
-				<div class="row">
-					<!-- data table start -->
-					<div class="col-12 mt-5">
-						<div class="card">
-							<div class="card-body">
-								<h4 class="header-title">
-									<a  th:href="@{/add-expense}"
-									type="button" class="btn btn-rounded btn-success mb-3" th:text="${itemI18n.createTitleI18n}">
-										<i class="fa fa-plus" aria-hidden="true"></i> Create
-									</a>
-								</h4>
-								<div class="data-tables">
-									<table id="dataTable" class="text-center">
-										<thead class="bg-light text-capitalize">
-											<tr>
-												<th th:text="${itemI18n.nameI18n}">Name</th>
-												<th th:text="${itemI18n.amountI18n}">Amount</th>
-												<th th:text="${itemI18n.dateI18n}">Date</th>
-												<th></th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr th:each="item:${items}">
-												<td th:text="${item.name}"></td>
-												<td th:text="${item.amount}"></td>
-												<td th:text="${item.date}"></td>
-												<td>
-												<a type="button" 
-													class="btn btn-flat btn-warning btn-xs mb-3"
-													th:href="@{/editexpense/{id}(id=${item.id}) }"> 
-													<i class="fa fa-edit" aria-hidden="true"></i>
-												</a>
-												
-												<a type="button" 
-													class="btn btn-flat btn-danger btn-xs mb-3"
-													th:href="@{/deleteexpense/{id}(id=${item.id}) }"> 
-													<i class="fa fa-trash" aria-hidden="true"></i>
-												</a>
-												
-												
-												</td>
-											</tr>
-
-										</tbody>
-										
-									</table>
-								</div>
-							</div>
-						</div>
-					</div>
-					<!-- data table end -->
-					<!-- Primary table start -->
-
-					<!-- Primary table end -->
-					<!-- Dark table start -->
-
-					<!-- Dark table end -->
-				</div>
-			</div>
-		</div>
-		<!-- main content area end -->
-		<!-- footer area start-->
-		<footer>
-			<div th:insert="includes/footer :: footer"></div>
-		</footer>
-		<!-- footer area end-->
-	</div>
-	<div th:insert="includes/settings :: settings"></div>
-	<!-- page container area end -->
-	<!-- offset area start -->
-	<div th:insert="includes/scripts :: scripts"></div>
-	<!-- offset area end -->
-	<!-- jquery latest version -->
-
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+    <div class="page-container">
+        <div class="sidebar-menu">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <a th:href="@{/}"><img src="assets/images/icon/logo.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="main-menu">
+                <div th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='ADMIN'}" th:insert="includes/menu :: menu"></div>
+                <div th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='CLIENT'}" th:insert="includes/menu_client :: menu_client"></div>
+                <div th:if="${#authentication.getPrincipal().getUser().getRole().getName()=='RECEPTION'}" th:insert="includes/menu_reception :: menu_reception"></div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-sm-8 clearfix">
+                        <div class="nav-btn pull-left">
+                            <span></span> <span></span> <span></span>
+                        </div>
+                        <div class="search-box pull-left">
+                            <form action="#" method="get">
+                                <input type="text" name="search" id="expenseSearch" placeholder="Search by name, amount, date..." required>
+                                <i class="ti-search"></i>
+                            </form>
+                        </div>
+                    </div>
+                    <span class="col-md-6 col-sm-4 clearfix" th:insert="includes/notification_bar :: notification_bar"></span>
+                </div>
+            </div>
+            <div class="page-title-area">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <div class="breadcrumbs-area clearfix">
+                            <h4 class="page-title pull-left" th:text="${itemI18n?.getAllTitleI18n}">Expenses</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 clearfix">
+                        <div th:insert="includes/usermenu :: usermenu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content-inner">
+                <div class="row">
+                    <div class="col-12 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+								 <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Total Expenses</h5>
+                                <h3 th:text="${totalExpenses}">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Paid</h5>
+                                <h3 th:text="${paidExpenses}">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Pending</h5>
+                                <h3 th:text="${pendingExpenses}">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Overdue</h5>
+                                <h3 th:text="${overdueExpenses}">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="mb-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <a th:href="@{/add-expense}" type="button" class="btn btn-rounded btn-success" th:text="${itemI18n.createTitleI18n}">
+                                            <i class="fa fa-plus" aria-hidden="true"></i> Add Expense
+                                        </a>
+                                        <button class="btn btn-outline-info ml-2" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                                        <button class="btn btn-outline-warning ml-2" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                                    </div>
+                                    <div>
+                                        <select class="form-control form-control-sm d-inline-block w-auto" id="filterType">
+                                            <option value="">All Types</option>
+                                            <option value="Food">Food</option>
+                                            <option value="Maintenance">Maintenance</option>
+                                            <option value="Utilities">Utilities</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <select class="form-control form-control-sm d-inline-block w-auto" id="filterDate">
+                                            <option value="">All Dates</option>
+                                            <option value="today">Today</option>
+                                            <option value="week">This Week</option>
+                                            <option value="month">This Month</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="data-tables">
+                                    <table id="expenseTable" class="table table-bordered table-striped text-center">
+                                        <thead class="bg-light text-capitalize">
+                                            <tr>
+                                                <th><input type="checkbox" id="selectAll"></th>
+                                                <th th:text="${itemI18n.nameI18n}">Name</th>
+                                                <th th:text="${itemI18n.amountI18n}">Amount</th>
+                                                <th th:text="${itemI18n.dateI18n}">Date</th>
+                                                <th>Description</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="item:${items}">
+                                                <td><input type="checkbox" class="row-select"></td>
+                                                <td th:text="${item?.name}"></td>
+                                                <td>
+                                                    <span>
+                                                        <span th:text="${'$' + item?.amount}"></span>
+                                                    </span>
+                                                </td>
+                                                <td th:text="${item?.date}"></td>
+                                                <td th:text="${item?.description}"></td>
+                                                <td>
+                                                    <span th:if="${item?.status == 'Paid'}" class="badge badge-success">Paid</span>
+                                                    <span th:if="${item?.status == 'Pending'}" class="badge badge-warning">Pending</span>
+                                                    <span th:if="${item?.status == 'Overdue'}" class="badge badge-danger">Overdue</span>
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <a type="button" class="btn btn-flat btn-warning btn-xs" th:href="@{/editexpense/{id}(id=${item?.id})}">
+                                                            <i class="fa fa-edit" aria-hidden="true"></i>
+                                                        </a>
+                                                        <a type="button" class="btn btn-flat btn-danger btn-xs" th:href="@{/deleteexpense/{id}(id=${item?.id})}" onclick="return confirm('Are you sure you want to delete this expense?');">
+                                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                                        </a>
+                                                        <a type="button" class="btn btn-flat btn-info btn-xs" data-toggle="modal" data-target="#detailsModal" th:data-id="${item.id}" onclick="showDetails(this)">
+                                                            <i class="fa fa-eye" aria-hidden="true"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2"><strong>Total</strong></td>
+                                                <td>
+                                                    <strong th:text="${totalAmount}">0</strong>
+                                                </td>
+                                                <td colspan="4"></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <!-- Details Modal -->
+                                <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="detailsModalLabel">Expense Details</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body" id="modalDetailsBody">
+                                                <!-- Details will be loaded dynamically -->
+                                                <div id="detailsContent">
+                                                    <div class="row">
+                                                        <div class="col-md-6"><strong>Name:</strong> <span id="detailName"></span></div>
+                                                        <div class="col-md-6"><strong>Amount:</strong> <span id="detailAmount"></span></div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-md-6"><strong>Date:</strong> <span id="detailDate"></span></div>
+                                                        <div class="col-md-6"><strong>Status:</strong> <span id="detailStatus"></span></div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-md-6"><strong>Description:</strong> <span id="detailDescription"></span></div>
+                                                        <div class="col-md-6"><strong>Type:</strong> <span id="detailType"></span></div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-md-6"><strong>Remark:</strong> <span id="detailRemark"></span></div>
+                                                        <div class="col-md-6"><strong>Category:</strong> <span id="detailCategory"></span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Details Modal -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Summary Section -->
+               
+                <!-- End Summary Section -->
+            </div>
+        </div>
+        <footer>
+            <div th:insert="includes/footer :: footer"></div>
+        </footer>
+    </div>
+    <div th:insert="includes/settings :: settings"></div>
+    <div th:insert="includes/scripts :: scripts"></div>
+    <script>
+    // Export table to CSV
+    if (document.getElementById('exportCsvBtn')) {
+        document.getElementById('exportCsvBtn').addEventListener('click', function() {
+            var table = document.getElementById('expenseTable');
+            var rows = Array.from(table.querySelectorAll('tr'));
+            var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"' + cell.innerText.replace(/"/g, '""') + '"').join(',')).join('\n');
+            var blob = new Blob([csv], { type: 'text/csv' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'expenses.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+    }
+    // Bulk select logic
+    const selectAll = document.getElementById('selectAll');
+    const rowCheckboxes = document.getElementsByClassName('row-select');
+    function updateBulkButtons() {
+        const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+        // Enable/disable bulk action buttons here if needed
+    }
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+            updateBulkButtons();
+        });
+    }
+    Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+    // Improved details modal loader (dummy data for demo)
+    window.showDetails = function(el) {
+        const id = el.getAttribute('data-id');
+        // You should replace this with an AJAX call to fetch real data
+        // Example dummy data:
+        const expense = {
+            name: "Expense " + id,
+            amount: "100",
+            date: "2025-09-18",
+            status: "Paid",
+            description: "Sample description for expense " + id,
+            type: "Food",
+            remark: "Sample remark",
+            category: "Food"
+        };
+        document.getElementById('detailName').innerText = expense.name;
+        document.getElementById('detailAmount').innerText = expense.amount;
+        document.getElementById('detailDate').innerText = expense.date;
+        document.getElementById('detailStatus').innerText = expense.status;
+        document.getElementById('detailDescription').innerText = expense.description;
+        document.getElementById('detailType').innerText = expense.type;
+        document.getElementById('detailRemark').innerText = expense.remark;
+        document.getElementById('detailCategory').innerText = expense.category;
+    }
+    </script>
 </body>
-
 </html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spa & Wellness</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Spa & Wellness</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Service Type</th>
+                    <th>Appointment Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="spa : ${spas}">
+                    <td th:text="${spa.id}"></td>
+                    <td th:text="${spa.serviceType}"></td>
+                    <td th:text="${spa.appointmentDate}"></td>
+                    <td th:text="${spa.status}"></td>
+                    <td th:text="${spa.notes}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -245,7 +245,7 @@ public class WebsiteController {
 		model.addAttribute("menu", websiteMenuI18nRepository.findByLang(lang));
 		model.addAttribute("footer", websiteFooterI18nRepository.findByLang(lang));
 		model.addAttribute("home", websiteHomeI18nRepository.findByLang(lang));
-		return "website/index";
+		return "website/index11";
 	}
 
 	@GetMapping("/about")

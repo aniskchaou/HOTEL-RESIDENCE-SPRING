@@ -146,6 +146,9 @@ public class SpringbootHotelResidenceCodecanyonApplication implements CommandLin
 
 	@Autowired
 	MenuDTO menuDTO;
+
+	@Autowired
+	com.dev.delta.dto.InventoryDTO inventoryDTO;
 	// Read server.port from app.prop
 
 	@Autowired
@@ -234,25 +237,26 @@ public class SpringbootHotelResidenceCodecanyonApplication implements CommandLin
 		currencyDTO.populate();
 		websiteDTO.populate();
 		checkInDTO.populate();
-		menuDTO.populate();
-		headerDTO.populate();
-		subscriberDTO.populate();
-		paymentDTO.populate();
-		paymentMethodDTO.populate();
-		housekeepingItemDTO.populate();
-		extraBedOrderDTO.populate();
-		foodOrderDTO.populate();
-		houseKeepingOrderDTO.populate();
-		laundryOrderDTO.populate();
-		laundryItemDTO.populate();
-		employeeDTO.populate();
-		departementDTO.populate();
-		foodRequestDTO.populate();
-		extraBedRequestDTO.populate();
-		houseKeepingRequestDTO.populate();
-		laundryRequestDTO.populate();
-		messageDTO.populate();
-		vatDTO.populate();
+	menuDTO.populate();
+	headerDTO.populate();
+	subscriberDTO.populate();
+	paymentDTO.populate();
+	paymentMethodDTO.populate();
+	housekeepingItemDTO.populate();
+	extraBedOrderDTO.populate();
+	foodOrderDTO.populate();
+	houseKeepingOrderDTO.populate();
+	laundryOrderDTO.populate();
+	laundryItemDTO.populate();
+	employeeDTO.populate();
+	departementDTO.populate();
+	foodRequestDTO.populate();
+	extraBedRequestDTO.populate();
+	houseKeepingRequestDTO.populate();
+	laundryRequestDTO.populate();
+	messageDTO.populate();
+	vatDTO.populate();
+	inventoryDTO.populate();
 
 	}
 

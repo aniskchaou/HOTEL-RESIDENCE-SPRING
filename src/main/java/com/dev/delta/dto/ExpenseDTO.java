@@ -24,8 +24,37 @@ public class ExpenseDTO implements DTO {
 		expense.setDate(new Date().toString());
 		expense.setCategory(expenseCategory);
 		expense.setAmount("1000");
+		expense.setType("Maintenance");
+		expense.setDescription("Purchase of new beds for rooms");
+		expense.setStatus("Paid");
 
 		expenseService.save(expense);
+
+		// Add 10 sample expenses with real names
+		String[] expenseNames = {
+			"Electricity Bill",
+			"Water Bill",
+			"Internet Subscription",
+			"Room Cleaning Service",
+			"Laundry Service",
+			"Office Supplies Purchase",
+			"Staff Lunch",
+			"Building Maintenance",
+			"Security Service",
+			"Transport for Guests"
+		};
+		for (int i = 0; i < expenseNames.length; i++) {
+			com.dev.delta.entities.Expense e = new com.dev.delta.entities.Expense();
+			e.setName(expenseNames[i]);
+			e.setRemark("Remark for " + expenseNames[i]);
+			e.setDate(new Date().toString());
+			e.setCategory(expenseCategory); // Use your actual ExpenseCategory object
+			e.setAmount(String.valueOf(100 * (i + 1)));
+			e.setType(i % 2 == 0 ? "Utilities" : "Service");
+			e.setDescription("Description for " + expenseNames[i]);
+			e.setStatus(i % 3 == 0 ? "Pending" : "Paid");
+			expenseService.save(e);
+		}
 
 		expenseI18n.setNameI18n("Name");
 		expenseI18n.setRemarkI18n("Remark");

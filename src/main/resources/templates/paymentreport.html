@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Payment Report</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Payment Report</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Report Date</th>
+                    <th>Total Amount</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="report : ${paymentReports}">
+                    <td th:text="${report.id}"></td>
+                    <td th:text="${report.reportDate}"></td>
+                    <td th:text="${report.totalAmount}"></td>
+                    <td th:text="${report.notes}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

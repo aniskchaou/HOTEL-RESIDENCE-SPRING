@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Room Cleaning</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Room Cleaning</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cleaning Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Room</th>
+                    <th>Employee</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cleaning : ${roomCleanings}">
+                    <td th:text="${cleaning.id}"></td>
+                    <td th:text="${cleaning.cleaningDate}"></td>
+                    <td th:text="${cleaning.status}"></td>
+                    <td th:text="${cleaning.notes}"></td>
+                    <td th:text="${cleaning.room?.roomNumber}"></td>
+                    <td th:text="${cleaning.employee?.name}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

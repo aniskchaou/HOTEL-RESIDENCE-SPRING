@@ -11,5 +11,5 @@ import com.dev.delta.entities.Customer;
 public interface CheckInRepository extends JpaRepository<CheckIn, Long> {
 	Optional<CheckIn> findById(int id);
 
-	List<CheckIn> findByCutomer(Customer cutomer);
+	List<CheckIn> findByCustomer(Customer cutomer);
 }

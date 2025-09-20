@@ -1,0 +1,56 @@
+# Maven target directory
+/target/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+/.idea/
+/*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+
+# Build output
+/build/
+/out/
+
+# Environment files
+.env
+
+# Java class files
+*.class
+
+# Local configuration
+application-local.properties
+
+# Node modules (if any frontend)
+/node_modules/
+
+# Backup files
+*.bak
+*.tmp
+
+# Generated files
+*.jar
+*.war
+*.ear
+
+# Coverage reports
+/coverage/
+*.exec
+
+# Test output
+/test-output/
+
+# Database files
+*.h2.db
+*.mv.db
+
+# Misc
+*.~*

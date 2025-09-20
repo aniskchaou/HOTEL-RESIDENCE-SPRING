@@ -62,6 +62,52 @@
 		<!-- sidebar menu area end -->
 		<!-- main content area start -->
 		<div class="main-content">
+		<!-- Bed Module Features -->
+		<div class="container-fluid mb-3">
+			<div class="row mb-2">
+				<div class="col-md-6">
+					<button class="btn btn-success btn-sm" data-toggle="modal" data-target="#addBedModal"><i class="fa fa-plus"></i> Add New Bed</button>
+					<button class="btn btn-danger btn-sm mx-1" id="bulkDelete" disabled><i class="fa fa-trash"></i> Bulk Delete</button>
+					<button class="btn btn-info btn-sm mx-1" id="bulkStatus" disabled><i class="fa fa-refresh"></i> Bulk Update Status</button>
+					<button class="btn btn-warning btn-sm mx-1" id="bulkAssign" disabled><i class="fa fa-bed"></i> Bulk Assign to Rooms</button>
+					<button class="btn btn-secondary btn-sm mx-1" id="bulkArchive" disabled><i class="fa fa-archive"></i> Bulk Archive</button>
+				</div>
+				<div class="col-md-6 text-right">
+					<button class="btn btn-outline-success btn-sm" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+				</div>
+			</div>
+			<div class="row mb-2">
+				<div class="col-md-3">
+					<input type="text" class="form-control form-control-sm" placeholder="Search by type/status/room">
+				</div>
+				<div class="col-md-3">
+					<select class="form-control form-control-sm">
+						<option>Filter by Type</option>
+						<option>Single</option>
+						<option>Double</option>
+						<option>King</option>
+						<option>Queen</option>
+					</select>
+				</div>
+				<div class="col-md-3">
+					<select class="form-control form-control-sm">
+						<option>Filter by Status</option>
+						<option>Available</option>
+						<option>Occupied</option>
+						<option>Maintenance</option>
+					</select>
+				</div>
+				<div class="col-md-3">
+					<select class="form-control form-control-sm">
+						<option>Filter by Room</option>
+						<option>101</option>
+						<option>102</option>
+						<option>201</option>
+						<option>202</option>
+					</select>
+				</div>
+			</div>
+		</div>
 			<!-- header area start -->
 				<div class="header-area">
 				<div class="row align-items-center">
@@ -105,6 +151,34 @@
 					<div class="col-12 mt-5">
 						<div class="card">
 							<div class="card-body">
+								<!-- Advanced Filter Bar -->
+								<div class="filter-bar" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+									<input type="text" id="searchInput" class="form-control form-control-sm d-inline-block w-auto mx-1" placeholder="Search...">
+									<label>Status:
+										<select id="statusFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+											<option value="">All</option>
+											<option value="Available">Available</option>
+											<option value="Unavailable">Unavailable</option>
+										</select>
+									</label>
+									<label>Type:
+										<select id="typeFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+											<option value="">All</option>
+											<option value="Single">Single</option>
+											<option value="Double">Double</option>
+											<option value="King">King</option>
+											<option value="Queen">Queen</option>
+										</select>
+									</label>
+									<button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+									<button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+								</div>
+								<!-- Bulk Actions -->
+								<div class="bulk-actions mb-2">
+									<button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+									<button class="btn btn-info btn-xs" id="bulkArchive" disabled>Bulk Archive</button>
+									<button class="btn btn-secondary btn-xs" id="bulkUnavailable" disabled>Mark as Unavailable</button>
+								</div>
 								<h4 class="header-title">
 									<a th:href="@{/add-bed}" type="button"
 										class="btn btn-rounded btn-success mb-3" th:text="${itemI18n?.createTitleI18n}"> <i
@@ -115,32 +189,108 @@
 									<table id="dataTable" class="text-center">
 										<thead class="bg-light text-capitalize">
 											<tr>
-												<th th:text="${itemI18n.nameI18n}">Subject</th>
-												<th th:text="${itemI18n.statusI18n}">Date</th>
+												<th><input type="checkbox" id="selectAll"></th>
+												<th>Name</th>
+												<th>Status</th>
 												<th></th>
 											</tr>
 										</thead>
 										<tbody>
 											<tr th:each="item:${items}">
+												<td><input type="checkbox" class="row-select"></td>
 												<td th:text="${item.name}"></td>
-												<td > <span th:text="${item.status}" class="badge badge-success"></span></td>
+												<td><span class="badge badge-info" th:text="${item.status}"></span></td>
 												<td>
-												<a type="button" 
-													class="btn btn-flat btn-warning btn-xs mb-3"
-													th:href="@{/editbed/{id}(id=${item.id}) }"> 
-													<i class="fa fa-edit" aria-hidden="true"></i>
-												</a>
-												<a type="button"
-													onclick="return confirm('Are you sure?') ? true : false;"
-													class="btn btn-flat btn-danger btn-xs mb-3"
-													th:href="@{/deletebed/{id}(id=${item.id}) }"> <i
-														class="fa fa-trash" aria-hidden="true"></i>
-												</a>
+													<div class="dropdown">
+														<button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+														<div class="dropdown-menu">
+															<h6 class="dropdown-header">Bed Management</h6>
+															<a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${item.id}"><i class="fa fa-eye"></i> View Details</a>
+															<a class="dropdown-item" th:href="@{/editbed/{id}(id=${item.id}) }"><i class="fa fa-edit"></i> Edit Bed</a>
+															<a class="dropdown-item text-danger" th:href="@{/deletebed/{id}(id=${item.id}) }" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> Delete Bed</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Assignment</h6>
+															<a class="dropdown-item" href="#" onclick="assignToRoom(this)" th:data-id="${item.id}"><i class="fa fa-bed"></i> Assign to Room</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Maintenance & Status</h6>
+															<a class="dropdown-item" href="#" onclick="markMaintenance(this)" th:data-id="${item.id}"><i class="fa fa-wrench"></i> Mark as Maintenance</a>
+															<a class="dropdown-item" href="#" onclick="viewMaintenanceHistory(this)" th:data-id="${item.id}"><i class="fa fa-history"></i> Maintenance History</a>
+															<a class="dropdown-item" href="#" onclick="addNote(this)" th:data-id="${item.id}"><i class="fa fa-sticky-note"></i> Add Note</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Record</h6>
+															<a class="dropdown-item" href="#" onclick="archiveBed(this)" th:data-id="${item.id}"><i class="fa fa-archive"></i> Archive</a>
+														</div>
+													</div>
 												</td>
+		<!-- Modals for Add/Edit/View/Assignment/Maintenance/Analytics -->
+		<div class="modal fade" id="addBedModal" tabindex="-1">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Add New Bed</h5>
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
+					<div class="modal-body">
+						<form>
+							<div class="form-row">
+								<div class="form-group col-md-3">
+									<label>Type</label>
+									<select class="form-control">
+										<option>Single</option>
+										<option>Double</option>
+										<option>King</option>
+										<option>Queen</option>
+									</select>
+								</div>
+								<div class="form-group col-md-3">
+									<label>Size</label>
+									<input type="text" class="form-control" required>
+								</div>
+								<div class="form-group col-md-3">
+									<label>Mattress Type</label>
+									<input type="text" class="form-control" required>
+								</div>
+								<div class="form-group col-md-3">
+									<label>Status</label>
+									<select class="form-control">
+										<option>Available</option>
+										<option>Occupied</option>
+										<option>Maintenance</option>
+									</select>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label>Room</label>
+									<input type="text" class="form-control" placeholder="Room No">
+								</div>
+								<div class="form-group col-md-6">
+									<label>Notes</label>
+									<input type="text" class="form-control" placeholder="Notes">
+								</div>
+							</div>
+							<button type="submit" class="btn btn-success">Add Bed</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="detailsModal" tabindex="-1">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Bed Details</h5>
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
+					<div class="modal-body">
+						<!-- Bed details, room assignment, maintenance history, notes go here -->
+						<div id="bedProfileContent"></div>
+					</div>
+				</div>
+			</div>
+		</div>
 											</tr>
-
 										</tbody>
-
 									</table>
 								</div>
 							</div>
@@ -170,6 +320,98 @@
 	<!-- offset area end -->
 	<!-- jquery latest version -->
 
+
+<script>
+// Export table to CSV
+if (document.getElementById('exportCsvBtn')) {
+		document.getElementById('exportCsvBtn').addEventListener('click', function() {
+				var table = document.getElementById('dataTable');
+				var rows = Array.from(table.querySelectorAll('tr'));
+				var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+				var blob = new Blob([csv], { type: 'text/csv' });
+				var url = window.URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = 'beds.csv';
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+		});
+}
+// Bulk select logic
+const selectAll = document.getElementById('selectAll');
+const rowCheckboxes = document.getElementsByClassName('row-select');
+function updateBulkButtons() {
+		const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+		if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+		if(document.getElementById('bulkArchive')) document.getElementById('bulkArchive').disabled = !checked;
+		if(document.getElementById('bulkUnavailable')) document.getElementById('bulkUnavailable').disabled = !checked;
+}
+if(selectAll) {
+		selectAll.addEventListener('change', function() {
+				Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+				updateBulkButtons();
+		});
+}
+Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+// Dummy modal details loader
+window.showDetails = function(el) {
+		// Show static advanced features UI in modal
+}
+// Dummy advanced actions
+window.archiveBed = function(el) { alert('Archive bed: ' + el.getAttribute('data-id')); };
+window.markUnavailable = function(el) { alert('Mark bed as unavailable: ' + el.getAttribute('data-id')); };
+window.addNote = function(el) { alert('Add note for bed: ' + el.getAttribute('data-id')); };
+document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+		alert('Bulk delete for selected beds!');
+});
+document.getElementById('bulkArchive') && document.getElementById('bulkArchive').addEventListener('click', function() {
+		alert('Bulk archive for selected beds!');
+});
+document.getElementById('bulkUnavailable') && document.getElementById('bulkUnavailable').addEventListener('click', function() {
+		alert('Bulk mark as unavailable for selected beds!');
+});
+</script>
+<!-- Details Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="detailsModalLabel">Bed Details</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body" id="modalDetailsBody">
+				<div class="row">
+					<div class="col-md-6">
+						<h6>Timeline & History</h6>
+						<ul class="list-group mb-3" id="timelineList">
+							<li class="list-group-item">Bed created</li>
+							<li class="list-group-item">Status updated</li>
+							<li class="list-group-item">Marked as unavailable</li>
+							<li class="list-group-item">Type changed</li>
+						</ul>
+						<h6>Notes & Tags</h6>
+						<textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+						<input class="form-control mb-2" placeholder="Tags (comma separated)">
+					</div>
+					<div class="col-md-6">
+						<h6>Document Upload</h6>
+						<input type="file" class="form-control mb-2" multiple>
+						<div class="small text-muted">Attach certificates, photos, or other documents.</div>
+						<h6 class="mt-3">Audit Log</h6>
+						<ul class="list-group" id="auditLogList">
+							<li class="list-group-item">Created by Admin on 2025-08-01</li>
+							<li class="list-group-item">Edited by Manager on 2025-08-02</li>
+							<li class="list-group-item">Marked as unavailable on 2025-08-03</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 </body>
 
 </html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AI Recommendations List</title>
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/assets/css/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/metisMenu.css">
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/assets/css/slicknav.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
+    <link rel="stylesheet" href="/assets/css/typography.css">
+    <link rel="stylesheet" href="/assets/css/default-css.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <!-- AI Recommendations Feature Dashboard -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-user-check"></i> Employee Recommendations</h5>
+                        <p class="card-text">Suggest optimal assignments and training based on skills, performance, and availability.</p>
+                        <ul class="list-unstyled small">
+                            <li>Recommended assignments: <span class="badge badge-info">8</span></li>
+                            <li>Training needed: <span class="badge badge-warning">3 staff</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#employeeModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-gift"></i> Guest Experience Recommendations</h5>
+                        <p class="card-text">Recommend upgrades, amenities, and personalized services for guests.</p>
+                        <ul class="list-unstyled small">
+                            <li>Room upgrades: <span class="badge badge-success">5 guests</span></li>
+                            <li>Special offers: <span class="badge badge-success">2 packages</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#guestModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-cogs"></i> Operational Efficiency Recommendations</h5>
+                        <p class="card-text">Suggest schedule and inventory optimizations for staff and supplies.</p>
+                        <ul class="list-unstyled small">
+                            <li>Schedule adjustments: <span class="badge badge-secondary">2 shifts</span></li>
+                            <li>Inventory actions: <span class="badge badge-secondary">Order needed</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#efficiencyModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-tools"></i> Maintenance & Facility Recommendations</h5>
+                        <p class="card-text">Suggest preventive maintenance and restocking of amenities.</p>
+                        <ul class="list-unstyled small">
+                            <li>Maintenance scheduled: <span class="badge badge-info">4 tasks</span></li>
+                            <li>Restocking needed: <span class="badge badge-warning">3 items</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#maintenanceModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-bullhorn"></i> Sales & Marketing Recommendations</h5>
+                        <p class="card-text">Recommend promotions and targeted campaigns based on forecasts and guest segments.</p>
+                        <ul class="list-unstyled small">
+                            <li>Promotions: <span class="badge badge-success">2 active</span></li>
+                            <li>Campaigns: <span class="badge badge-success">3 segments</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#salesModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Modals -->
+        <div class="modal fade" id="employeeModal" tabindex="-1" role="dialog" aria-labelledby="employeeModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="employeeModalLabel">Employee Recommendations Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Assignment Chart</h6>
+                                <div class="bg-light p-3 mb-2">[Chart Placeholder]</div>
+                                <ul>
+                                    <li>Optimal assignments by skill</li>
+                                    <li>Performance history</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Training Suggestions</h6>
+                                <ul>
+                                    <li>Schedule training for recurring gaps</li>
+                                    <li>Recommend cross-training</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="guestModal" tabindex="-1" role="dialog" aria-labelledby="guestModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guestModalLabel">Guest Experience Recommendations Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Personalization Chart</h6>
+                                <div class="bg-light p-3 mb-2">[Chart Placeholder]</div>
+                                <ul>
+                                    <li>Room upgrade suggestions</li>
+                                    <li>Amenity recommendations</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Offers & Packages</h6>
+                                <ul>
+                                    <li>Special offers for returning guests</li>
+                                    <li>Personalized packages</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="efficiencyModal" tabindex="-1" role="dialog" aria-labelledby="efficiencyModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="efficiencyModalLabel">Operational Efficiency Recommendations Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Efficiency Chart</h6>
+                                <div class="bg-light p-3 mb-2">[Chart Placeholder]</div>
+                                <ul>
+                                    <li>Schedule optimization</li>
+                                    <li>Inventory usage trends</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Suggestions</h6>
+                                <ul>
+                                    <li>Adjust shifts for peak workload</li>
+                                    <li>Order supplies for busy periods</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="maintenanceModal" tabindex="-1" role="dialog" aria-labelledby="maintenanceModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="maintenanceModalLabel">Maintenance & Facility Recommendations Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Maintenance Chart</h6>
+                                <div class="bg-light p-3 mb-2">[Chart Placeholder]</div>
+                                <ul>
+                                    <li>Preventive maintenance schedule</li>
+                                    <li>Amenity restocking</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Suggestions</h6>
+                                <ul>
+                                    <li>Replace worn-out amenities</li>
+                                    <li>Schedule maintenance for high-use areas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="salesModal" tabindex="-1" role="dialog" aria-labelledby="salesModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="salesModalLabel">Sales & Marketing Recommendations Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Promotion Chart</h6>
+                                <div class="bg-light p-3 mb-2">[Chart Placeholder]</div>
+                                <ul>
+                                    <li>Occupancy-based promotions</li>
+                                    <li>Guest segment targeting</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Suggestions</h6>
+                                <ul>
+                                    <li>Launch campaign for business guests</li>
+                                    <li>Promote packages for families</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="filter-bar mb-3 d-flex flex-wrap gap-2 align-items-center">
+                            <input type="text" id="searchInput" class="form-control form-control-sm w-auto" placeholder="Search...">
+                            <label>Status:
+                                <select id="statusFilter" class="form-control form-control-sm w-auto">
+                                    <option value="">All</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </label>
+                            <button class="btn btn-warning btn-xs" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                            <button class="btn btn-success btn-xs" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                        </div>
+                        <div class="bulk-actions mb-2">
+                            <button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+                            <button class="btn btn-info btn-xs" id="bulkComplete" disabled>Bulk Complete</button>
+                            <button class="btn btn-secondary btn-xs" id="bulkReject" disabled>Bulk Reject</button>
+                        </div>
+                        <h4 class="header-title">
+                            <a th:href="@{/add-ai-recommendation}" class="btn btn-rounded btn-success mb-3">Create Recommendation</a>
+                        </h4>
+                        <div class="data-tables">
+                            <table id="dataTable" class="table table-striped table-bordered text-center">
+                                <thead class="bg-light text-capitalize">
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll"></th>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Recommendation Date</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="item:${aiRecommendations}">
+                                        <td><input type="checkbox" class="row-select"></td>
+                                        <td th:text="${item?.id}"></td>
+                                        <td th:text="${item?.name}"></td>
+                                        <td th:text="${item?.type}"></td>
+                                        <td><span class="badge badge-info" th:text="${item?.status}"></span></td>
+                                        <td th:text="${item?.created}"></td>
+                                        <td th:text="${item?.recommendationDate}"></td>
+                                        <td>
+                                            <div class="dropdown">
+                                                <button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                                <div class="dropdown-menu">
+                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${item.id}"><i class="fa fa-eye"></i> View Details</a>
+                                                    <a class="dropdown-item" th:href="@{/ai-recommendation/{id}(id=${item.id})}"><i class="fa fa-lightbulb"></i> Profile</a>
+                                                    <a class="dropdown-item" th:href="@{/edit-ai-recommendation/{id}(id=${item.id})}"><i class="fa fa-edit"></i> Edit</a>
+                                                    <a class="dropdown-item" th:href="@{/delete-ai-recommendation/{id}(id=${item.id})}" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> Delete</a>
+                                                    <a class="dropdown-item" href="#" onclick="completeRecommendation(this)" th:data-id="${item.id}"><i class="fa fa-check"></i> Complete</a>
+                                                    <a class="dropdown-item" href="#" onclick="rejectRecommendation(this)" th:data-id="${item.id}"><i class="fa fa-times"></i> Reject</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Details Modal -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsModalLabel">Recommendation Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modalDetailsBody">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>History</h6>
+                            <ul class="list-group mb-3" id="timelineList">
+                                <li class="list-group-item">Recommendation created</li>
+                                <li class="list-group-item">First suggestion</li>
+                                <li class="list-group-item">Last update</li>
+                            </ul>
+                            <h6>Notes</h6>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Document Upload</h6>
+                            <input type="file" class="form-control mb-2" multiple>
+                            <div class="small text-muted">Attach reports, configs, or other documents.</div>
+                            <h6 class="mt-3">Audit Log</h6>
+                            <ul class="list-group" id="auditLogList">
+                                <li class="list-group-item">Created by Admin</li>
+                                <li class="list-group-item">Edited by Manager</li>
+                                <li class="list-group-item">Last update by System</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/assets/js/vendor/jquery-2.2.4.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/metisMenu.min.js"></script>
+    <script src="/assets/js/jquery.slicknav.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.18/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.3/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.3/js/responsive.bootstrap.min.js"></script>
+    <script>
+    // Export table to CSV
+    if (document.getElementById('exportCsvBtn')) {
+        document.getElementById('exportCsvBtn').addEventListener('click', function() {
+            var table = document.getElementById('dataTable');
+            var rows = Array.from(table.querySelectorAll('tr'));
+            var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+            var blob = new Blob([csv], { type: 'text/csv' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'ai-recommendations.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+    }
+    // Bulk select logic
+    const selectAll = document.getElementById('selectAll');
+    const rowCheckboxes = document.getElementsByClassName('row-select');
+    function updateBulkButtons() {
+        const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+        if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+        if(document.getElementById('bulkComplete')) document.getElementById('bulkComplete').disabled = !checked;
+        if(document.getElementById('bulkReject')) document.getElementById('bulkReject').disabled = !checked;
+    }
+    if(selectAll) {
+        selectAll.addEventListener('change', function() {
+            Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+            updateBulkButtons();
+        });
+    }
+    Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+    // Dummy modal details loader
+    window.showDetails = function(el) {
+        // Show static advanced features UI in modal
+    }
+    // Dummy advanced actions
+    window.completeRecommendation = function(el) { alert('Complete recommendation: ' + el.getAttribute('data-id')); };
+    window.rejectRecommendation = function(el) { alert('Reject recommendation: ' + el.getAttribute('data-id')); };
+    document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+        alert('Bulk delete for selected recommendations!');
+    });
+    document.getElementById('bulkComplete') && document.getElementById('bulkComplete').addEventListener('click', function() {
+        alert('Bulk complete for selected recommendations!');
+    });
+    document.getElementById('bulkReject') && document.getElementById('bulkReject').addEventListener('click', function() {
+        alert('Bulk reject for selected recommendations!');
+    });
+    </script>
+</body>
+</html>

@@ -105,6 +105,34 @@
 					<div class="col-12 mt-5">
 						<div class="card">
 							<div class="card-body">
+								<!-- Advanced Filter Bar -->
+								<div class="filter-bar" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+									<input type="text" id="searchInput" class="form-control form-control-sm d-inline-block w-auto mx-1" placeholder="Search...">
+									<label>Status:
+										<select id="statusFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+											<option value="">All</option>
+											<option value="Available">Available</option>
+											<option value="Occupied">Occupied</option>
+											<option value="Maintenance">Maintenance</option>
+										</select>
+									</label>
+									<label>Type:
+										<select id="typeFilter" class="form-control form-control-sm d-inline-block w-auto mx-1">
+											<option value="">All</option>
+											<option value="Single">Single</option>
+											<option value="Double">Double</option>
+											<option value="Suite">Suite</option>
+										</select>
+									</label>
+									<button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+									<button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+								</div>
+								<!-- Bulk Actions -->
+								<div class="bulk-actions mb-2">
+									<button class="btn btn-danger btn-xs" id="bulkDelete" disabled>Bulk Delete</button>
+									<button class="btn btn-info btn-xs" id="bulkArchive" disabled>Bulk Archive</button>
+									<button class="btn btn-secondary btn-xs" id="bulkMaintenance" disabled>Mark as Maintenance</button>
+								</div>
 								<h4 class="header-title">
 									<a  th:href="@{/add-room}"
 									type="button" class="btn btn-rounded btn-success mb-3" th:text="${itemI18n?.createTitleI18n}">
@@ -115,36 +143,102 @@
 									<table id="dataTable" class="text-center">
 										<thead class="bg-light text-capitalize">
 											<tr>
+												<th><input type="checkbox" id="selectAll"></th>
 												<th th:text="${itemI18n?.RoomNoI18n}">Room No</th>
-												<th th:text="${itemI18n?.StatusI18n}"> </th>
+												   <th>Room Type</th>
+												   <th>Description</th>
+												   <!-- Base Price column removed: not present in entity -->
+												<th th:text="${itemI18n?.StatusI18n}">Status</th>
 												<th></th>
 											</tr>
 										</thead>
-										<tbody>										
+										<tbody>                                        
 											<tr th:each="item:${items}">
+												<td><input type="checkbox" class="row-select"></td>
 												<td th:text="${item?.RoomNo}"></td>
-												<td><span class="badge badge-info"  th:text="${item?.Status}"></span></td>
+												<td th:text="${item?.RoomType}"></td>
+												<td th:text="${item?.description}"></td>
+												<!-- Base Price cell removed: not present in entity -->
+												<td><span class="badge badge-info" th:text="${item?.Status}"></span></td>
 												<td>
-												<a type="button" 
-													class="btn btn-flat btn-primary btn-xs mb-3"
-													th:href="@{/room/{id}(id=${item.id}) }"> 
-													<i class="fa fa-eye" aria-hidden="true"></i>
-												</a>
-												<a type="button" 
-													class="btn btn-flat btn-warning btn-xs mb-3"
-													th:href="@{/editroom/{id}(id=${item.id}) }"> 
-													<i class="fa fa-edit" aria-hidden="true"></i>
-												</a>
-												<a type="button" 
-													onclick="return confirm('Are you sure?') ? true : false;"
-													class="btn btn-flat btn-danger btn-xs mb-3"
-													th:href="@{/deleteroom/{id}(id=${item.id}) }"> 
-													<i class="fa fa-trash" aria-hidden="true"></i>
-												</a></td>
+													<div class="dropdown">
+														<button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+														<div class="dropdown-menu">
+															<h6 class="dropdown-header">Room Management</h6>
+															<a class="dropdown-item" href="#" data-toggle="modal" data-target="#detailsModal" onclick="showDetails(this)" th:data-id="${item.id}"><i class="fa fa-eye"></i> View Details</a>
+															<a class="dropdown-item" th:href="@{/editroom/{id}(id=${item.id}) }"><i class="fa fa-edit"></i> Edit Room</a>
+															<a class="dropdown-item text-danger" th:href="@{/deleteroom/{id}(id=${item.id}) }" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> Delete Room</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Status & Availability</h6>
+															<a class="dropdown-item" href="#" onclick="updateStatus(this)" th:data-id="${item.id}"><i class="fa fa-refresh"></i> Update Status</a>
+															<a class="dropdown-item" href="#" onclick="viewCalendar(this)" th:data-id="${item.id}"><i class="fa fa-calendar"></i> View Calendar</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Maintenance & Housekeeping</h6>
+															<a class="dropdown-item" href="#" onclick="assignCleaning(this)" th:data-id="${item.id}"><i class="fa fa-broom"></i> Assign Cleaning</a>
+															<a class="dropdown-item" href="#" onclick="viewCleaningHistory(this)" th:data-id="${item.id}"><i class="fa fa-history"></i> Cleaning History</a>
+															<a class="dropdown-item" href="#" onclick="addNote(this)" th:data-id="${item.id}"><i class="fa fa-sticky-note"></i> Add Note</a>
+															<div class="dropdown-divider"></div>
+															<h6 class="dropdown-header">Record</h6>
+															<a class="dropdown-item" href="#" onclick="archiveRoom(this)" th:data-id="${item.id}"><i class="fa fa-archive"></i> Archive</a>
+														</div>
+													</div>
+												</td>
+		<!-- Modals for Add/Edit/View/Maintenance/Analytics -->
+		<div class="modal fade" id="addRoomModal" tabindex="-1">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Add New Room</h5>
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
+					<div class="modal-body">
+						<form>
+							<div class="form-row">
+								<div class="form-group col-md-4">
+									<label>Room No</label>
+									<input type="text" class="form-control" required>
+								</div>
+								<div class="form-group col-md-4">
+									<label>Type</label>
+									<select class="form-control">
+										<option>Single</option>
+										<option>Double</option>
+										<option>Suite</option>
+									</select>
+								</div>
+								<div class="form-group col-md-4">
+									<label>Base Price</label>
+									<input type="number" class="form-control" required>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="form-group col-md-12">
+									<label>Amenities</label>
+									<input type="text" class="form-control" placeholder="WiFi, TV, AC, Balcony...">
+								</div>
+							</div>
+							<button type="submit" class="btn btn-success">Add Room</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="detailsModal" tabindex="-1">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Room Details</h5>
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
+					<div class="modal-body">
+						<!-- Room details, occupancy, bookings, maintenance, photos go here -->
+						<div id="roomProfileContent"></div>
+					</div>
+				</div>
+			</div>
+		</div>
 											</tr>
-
 										</tbody>
-										
 									</table>
 								</div>
 							</div>
@@ -174,6 +268,98 @@
 	<!-- offset area end -->
 	<!-- jquery latest version -->
 
+
+<script>
+// Export table to CSV
+if (document.getElementById('exportCsvBtn')) {
+		document.getElementById('exportCsvBtn').addEventListener('click', function() {
+				var table = document.getElementById('dataTable');
+				var rows = Array.from(table.querySelectorAll('tr'));
+				var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+				var blob = new Blob([csv], { type: 'text/csv' });
+				var url = window.URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = 'rooms.csv';
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+		});
+}
+// Bulk select logic
+const selectAll = document.getElementById('selectAll');
+const rowCheckboxes = document.getElementsByClassName('row-select');
+function updateBulkButtons() {
+		const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+		if(document.getElementById('bulkDelete')) document.getElementById('bulkDelete').disabled = !checked;
+		if(document.getElementById('bulkArchive')) document.getElementById('bulkArchive').disabled = !checked;
+		if(document.getElementById('bulkMaintenance')) document.getElementById('bulkMaintenance').disabled = !checked;
+}
+if(selectAll) {
+		selectAll.addEventListener('change', function() {
+				Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+				updateBulkButtons();
+		});
+}
+Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+// Dummy modal details loader
+window.showDetails = function(el) {
+		// Show static advanced features UI in modal
+}
+// Dummy advanced actions
+window.archiveRoom = function(el) { alert('Archive room: ' + el.getAttribute('data-id')); };
+window.markMaintenance = function(el) { alert('Mark room as maintenance: ' + el.getAttribute('data-id')); };
+window.addNote = function(el) { alert('Add note for room: ' + el.getAttribute('data-id')); };
+document.getElementById('bulkDelete') && document.getElementById('bulkDelete').addEventListener('click', function() {
+		alert('Bulk delete for selected rooms!');
+});
+document.getElementById('bulkArchive') && document.getElementById('bulkArchive').addEventListener('click', function() {
+		alert('Bulk archive for selected rooms!');
+});
+document.getElementById('bulkMaintenance') && document.getElementById('bulkMaintenance').addEventListener('click', function() {
+		alert('Bulk mark as maintenance for selected rooms!');
+});
+</script>
+<!-- Details Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="detailsModalLabel">Room Details</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body" id="modalDetailsBody">
+				<div class="row">
+					<div class="col-md-6">
+						<h6>Timeline & History</h6>
+						<ul class="list-group mb-3" id="timelineList">
+							<li class="list-group-item">Room created</li>
+							<li class="list-group-item">Maintenance scheduled</li>
+							<li class="list-group-item">Occupied by guest</li>
+							<li class="list-group-item">Cleaned</li>
+						</ul>
+						<h6>Notes & Tags</h6>
+						<textarea class="form-control mb-2" rows="2" placeholder="Add internal note..."></textarea>
+						<input class="form-control mb-2" placeholder="Tags (comma separated)">
+					</div>
+					<div class="col-md-6">
+						<h6>Document Upload</h6>
+						<input type="file" class="form-control mb-2" multiple>
+						<div class="small text-muted">Attach maintenance reports, photos, or other documents.</div>
+						<h6 class="mt-3">Audit Log</h6>
+						<ul class="list-group" id="auditLogList">
+							<li class="list-group-item">Created by Admin on 2025-08-01</li>
+							<li class="list-group-item">Edited by Manager on 2025-08-02</li>
+							<li class="list-group-item">Marked as maintenance on 2025-08-03</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 </body>
 
 </html>

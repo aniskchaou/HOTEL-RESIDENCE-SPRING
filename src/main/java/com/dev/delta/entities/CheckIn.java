@@ -1,312 +1,504 @@
 package com.dev.delta.entities;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import javax.persistence.*;
+import javax.validation.constraints.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "checkins")
 public class CheckIn {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	Long id;
+	private Long id;
+
+	// Relations
 	@ManyToOne
 	@JoinColumn(name = "guest_type_id")
-	GuestType GuestType;
-	String Fullname;
-	String Email;
-	String Mobile;
-	String Address;
+	private GuestType guestType;
+
 	@ManyToOne
 	@JoinColumn(name = "country_id")
-	Country Country;
+	private Country country;
+
 	@ManyToOne
 	@JoinColumn(name = "city_id")
-	City city;
-	String Gender;
-	String Age = "0";
-	String CheckIn;
-	String CheckOut;
-	String DurationofStay = "0";
-	String Adults = "0";
-	String Kids = "0";
-	String RoomPlan = "";
-	String BookedBy = "";
-	String VehicleNumber = "000-000-000";
-	String Remark = "";
-	String IDNo = "00000000000000000";
-	String NameOtherPerson;
-	String GenderOtherPerson;
-	String AgeOtherPerson;
-	String AddressOtherPerson;
-	String IDNoOtherPerson = "00000000000000000";
-	String AdvancePayment = "0";
-	String paymentStatus;
-	String Status = "Unpaid";
+	private City city;
+
 	@ManyToOne
 	@JoinColumn(name = "room_id")
-	Room room;
+	private Room room;
+
 	@ManyToOne
 	@JoinColumn(name = "customer_id")
-	Customer cutomer;
+	private Customer customer;
 
+	// Guest info
+	@NotBlank
+	private String fullName;
+
+	@Email
+	private String email;
+
+	private String phone;
+
+	private String address;
+
+	private String gender;
+
+	@Min(0)
+	private int age = 0;
+
+	private String idType;
+	private String idNo;
+
+	private String nationality;
+
+	// Check-in details
+	@NotNull
+	private LocalDate checkIn;
+
+	@NotNull
+	private LocalDate checkOut;
+
+	@Min(0)
+	private int durationOfStay = 0;
+
+	@Min(0)
+	private int adults = 0;
+
+	@Min(0)
+	private int kids = 0;
+
+	private String roomPlan = "";
+	private String bookedBy = "";
+	private String vehicleNumber = "";
+	private String remark = "";
+	private String specialRequests = "";
+
+	// Other person details (companion)
+	private String nameOtherPerson;
+	private String genderOtherPerson;
+	@Min(0)
+	private int ageOtherPerson = 0;
+	private String addressOtherPerson;
+	private String idNoOtherPerson;
+
+	// Payment & status
+	@Min(0)
+	private double advancePayment = 0.0;
+	private String paymentStatus;   // Paid, Unpaid, Partial
+	private String status = "Pending"; // Checked-in, Checked-out, Cancelled
+
+	private double deposit = 0.0;
+
+	// Digital services
+	private boolean digitalCheckin = false;
+	private boolean keyCardIssued = false;
+	private String wifiDetails;
+	private String welcomeMessage;
+	private int loyaltyPoints = 0;
+
+	// Staff & audit
+	private String staff; // Employee handling the check-in
+	private LocalDateTime checkinTime;
+	private String audit;
+
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
+
+	// Constructors
 	public CheckIn() {
-		// TODO Auto-generated constructor stub
 	}
 
-	public Customer getCutomer() {
-		return cutomer;
+	@PrePersist
+	public void onCreate() {
+		this.createdAt = LocalDateTime.now();
+		this.updatedAt = LocalDateTime.now();
+		this.checkinTime = LocalDateTime.now();
 	}
 
-	public void setCutomer(Customer cutomer) {
-		this.cutomer = cutomer;
+	@PreUpdate
+	public void onUpdate() {
+		this.updatedAt = LocalDateTime.now();
 	}
 
-	public String getPaymentStatus() {
-		return paymentStatus;
-	}
+	// Getters & Setters ...
+	// (keep your existing ones, just update names for consistency)
 
-	public void setPaymentStatus(String paymentStatus) {
-		this.paymentStatus = paymentStatus;
-	}
-
-	public String getStatus() {
-		return Status;
-	}
-
-	public void setStatus(String status) {
-		Status = status;
-	}
-
-	public Room getRoom() {
-		return room;
-	}
-
-	public void setRoom(Room room) {
-		this.room = room;
+	@Override
+	public String toString() {
+		return "CheckIn{" +
+				"id=" + id +
+				", fullName='" + fullName + '\'' +
+				", email='" + email + '\'' +
+				", phone='" + phone + '\'' +
+				", checkIn=" + checkIn +
+				", checkOut=" + checkOut +
+				", room=" + room +
+				", paymentStatus='" + paymentStatus + '\'' +
+				", status='" + status + '\'' +
+				", createdAt=" + createdAt +
+				", updatedAt=" + updatedAt +
+				'}';
 	}
 
 	public Long getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
-		this.id = id;
-	}
-
 	public GuestType getGuestType() {
-		return GuestType;
-	}
-
-	public void setGuestType(GuestType guestType) {
-		GuestType = guestType;
-	}
-
-	public String getFullname() {
-		return Fullname;
-	}
-
-	public void setFullname(String fullname) {
-		Fullname = fullname;
-	}
-
-	public String getEmail() {
-		return Email;
-	}
-
-	public void setEmail(String email) {
-		Email = email;
-	}
-
-	public String getMobile() {
-		return Mobile;
-	}
-
-	public void setMobile(String mobile) {
-		Mobile = mobile;
-	}
-
-	public String getAddress() {
-		return Address;
-	}
-
-	public void setAddress(String address) {
-		Address = address;
+		return guestType;
 	}
 
 	public Country getCountry() {
-		return Country;
-	}
-
-	public void setCountry(Country country) {
-		Country = country;
+		return country;
 	}
 
 	public City getCity() {
 		return city;
 	}
 
+	public Room getRoom() {
+		return room;
+	}
+
+	public Customer getCustomer() {
+		return customer;
+	}
+
+	public @NotBlank String getFullName() {
+		return fullName;
+	}
+
+	public @Email String getEmail() {
+		return email;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public String getGender() {
+		return gender;
+	}
+
+	@Min(0)
+	public int getAge() {
+		return age;
+	}
+
+	public String getIdType() {
+		return idType;
+	}
+
+	public String getIdNo() {
+		return idNo;
+	}
+
+	public String getNationality() {
+		return nationality;
+	}
+
+	public @NotNull LocalDate getCheckIn() {
+		return checkIn;
+	}
+
+	public @NotNull LocalDate getCheckOut() {
+		return checkOut;
+	}
+
+	@Min(0)
+	public int getDurationOfStay() {
+		return durationOfStay;
+	}
+
+	@Min(0)
+	public int getAdults() {
+		return adults;
+	}
+
+	@Min(0)
+	public int getKids() {
+		return kids;
+	}
+
+	public String getRoomPlan() {
+		return roomPlan;
+	}
+
+	public String getBookedBy() {
+		return bookedBy;
+	}
+
+	public String getVehicleNumber() {
+		return vehicleNumber;
+	}
+
+	public String getRemark() {
+		return remark;
+	}
+
+	public String getSpecialRequests() {
+		return specialRequests;
+	}
+
+	public String getNameOtherPerson() {
+		return nameOtherPerson;
+	}
+
+	public String getGenderOtherPerson() {
+		return genderOtherPerson;
+	}
+
+	@Min(0)
+	public int getAgeOtherPerson() {
+		return ageOtherPerson;
+	}
+
+	public String getAddressOtherPerson() {
+		return addressOtherPerson;
+	}
+
+	public String getIdNoOtherPerson() {
+		return idNoOtherPerson;
+	}
+
+	@Min(0)
+	public double getAdvancePayment() {
+		return advancePayment;
+	}
+
+	public String getPaymentStatus() {
+		return paymentStatus;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public double getDeposit() {
+		return deposit;
+	}
+
+	public boolean isDigitalCheckin() {
+		return digitalCheckin;
+	}
+
+	public boolean isKeyCardIssued() {
+		return keyCardIssued;
+	}
+
+	public String getWifiDetails() {
+		return wifiDetails;
+	}
+
+	public String getWelcomeMessage() {
+		return welcomeMessage;
+	}
+
+	public int getLoyaltyPoints() {
+		return loyaltyPoints;
+	}
+
+	public String getStaff() {
+		return staff;
+	}
+
+	public LocalDateTime getCheckinTime() {
+		return checkinTime;
+	}
+
+	public String getAudit() {
+		return audit;
+	}
+
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public LocalDateTime getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public void setGuestType(GuestType guestType) {
+		this.guestType = guestType;
+	}
+
+	public void setCountry(Country country) {
+		this.country = country;
+	}
+
 	public void setCity(City city) {
 		this.city = city;
 	}
 
-	public String getGender() {
-		return Gender;
+	public void setRoom(Room room) {
+		this.room = room;
+	}
+
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
+	}
+
+	public void setFullName(@NotBlank String fullName) {
+		this.fullName = fullName;
+	}
+
+	public void setEmail(@Email String email) {
+		this.email = email;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 	public void setGender(String gender) {
-		Gender = gender;
+		this.gender = gender;
 	}
 
-	public String getAge() {
-		return Age;
+	public void setAge(@Min(0) int age) {
+		this.age = age;
 	}
 
-	public void setAge(String age) {
-		Age = age;
+	public void setIdType(String idType) {
+		this.idType = idType;
 	}
 
-	public String getCheckIn() {
-		return CheckIn;
+	public void setIdNo(String idNo) {
+		this.idNo = idNo;
 	}
 
-	public void setCheckIn(String checkIn) {
-		CheckIn = checkIn;
+	public void setNationality(String nationality) {
+		this.nationality = nationality;
 	}
 
-	public String getCheckOut() {
-		return CheckOut;
+	public void setCheckIn(@NotNull LocalDate checkIn) {
+		this.checkIn = checkIn;
 	}
 
-	public void setCheckOut(String checkOut) {
-		CheckOut = checkOut;
+	public void setCheckOut(@NotNull LocalDate checkOut) {
+		this.checkOut = checkOut;
 	}
 
-	public String getDurationofStay() {
-		return DurationofStay;
+	public void setDurationOfStay(@Min(0) int durationOfStay) {
+		this.durationOfStay = durationOfStay;
 	}
 
-	public void setDurationofStay(String durationofStay) {
-		DurationofStay = durationofStay;
+	public void setAdults(@Min(0) int adults) {
+		this.adults = adults;
 	}
 
-	public String getAdults() {
-		return Adults;
-	}
-
-	public void setAdults(String adults) {
-		Adults = adults;
-	}
-
-	public String getKids() {
-		return Kids;
-	}
-
-	public void setKids(String kids) {
-		Kids = kids;
-	}
-
-	public String getRoomPlan() {
-		return RoomPlan;
+	public void setKids(@Min(0) int kids) {
+		this.kids = kids;
 	}
 
 	public void setRoomPlan(String roomPlan) {
-		RoomPlan = roomPlan;
-	}
-
-	public String getBookedBy() {
-		return BookedBy;
+		this.roomPlan = roomPlan;
 	}
 
 	public void setBookedBy(String bookedBy) {
-		BookedBy = bookedBy;
-	}
-
-	public String getVehicleNumber() {
-		return VehicleNumber;
+		this.bookedBy = bookedBy;
 	}
 
 	public void setVehicleNumber(String vehicleNumber) {
-		VehicleNumber = vehicleNumber;
-	}
-
-	public String getRemark() {
-		return Remark;
+		this.vehicleNumber = vehicleNumber;
 	}
 
 	public void setRemark(String remark) {
-		Remark = remark;
+		this.remark = remark;
 	}
 
-	public String getIDNo() {
-		return IDNo;
-	}
-
-	public void setIDNo(String iDNo) {
-		IDNo = iDNo;
-	}
-
-	public String getNameOtherPerson() {
-		return NameOtherPerson;
+	public void setSpecialRequests(String specialRequests) {
+		this.specialRequests = specialRequests;
 	}
 
 	public void setNameOtherPerson(String nameOtherPerson) {
-		NameOtherPerson = nameOtherPerson;
-	}
-
-	public String getGenderOtherPerson() {
-		return GenderOtherPerson;
+		this.nameOtherPerson = nameOtherPerson;
 	}
 
 	public void setGenderOtherPerson(String genderOtherPerson) {
-		GenderOtherPerson = genderOtherPerson;
+		this.genderOtherPerson = genderOtherPerson;
 	}
 
-	public String getAgeOtherPerson() {
-		return AgeOtherPerson;
-	}
-
-	public void setAgeOtherPerson(String ageOtherPerson) {
-		AgeOtherPerson = ageOtherPerson;
-	}
-
-	public String getAddressOtherPerson() {
-		return AddressOtherPerson;
+	public void setAgeOtherPerson(@Min(0) int ageOtherPerson) {
+		this.ageOtherPerson = ageOtherPerson;
 	}
 
 	public void setAddressOtherPerson(String addressOtherPerson) {
-		AddressOtherPerson = addressOtherPerson;
+		this.addressOtherPerson = addressOtherPerson;
 	}
 
-	public String getIDNoOtherPerson() {
-		return IDNoOtherPerson;
+	public void setIdNoOtherPerson(String idNoOtherPerson) {
+		this.idNoOtherPerson = idNoOtherPerson;
 	}
 
-	public void setIDNoOtherPerson(String iDNoOtherPerson) {
-		IDNoOtherPerson = iDNoOtherPerson;
+	public void setAdvancePayment(@Min(0) double advancePayment) {
+		this.advancePayment = advancePayment;
 	}
 
-	public String getAdvancePayment() {
-		return AdvancePayment;
+	public void setPaymentStatus(String paymentStatus) {
+		this.paymentStatus = paymentStatus;
 	}
 
-	public void setAdvancePayment(String advancePayment) {
-		AdvancePayment = advancePayment;
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
-	@Override
-	public String toString() {
-		return "CheckIn [id=" + id + ", GuestType=" + GuestType + ", Fullname=" + Fullname + ", Email=" + Email
-				+ ", Mobile=" + Mobile + ", Address=" + Address + ", Country=" + Country + ", city=" + city
-				+ ", Gender=" + Gender + ", Age=" + Age + ", CheckIn=" + CheckIn + ", CheckOut=" + CheckOut
-				+ ", DurationofStay=" + DurationofStay + ", Adults=" + Adults + ", Kids=" + Kids + ", RoomPlan="
-				+ RoomPlan + ", BookedBy=" + BookedBy + ", VehicleNumber=" + VehicleNumber + ", Remark=" + Remark
-				+ ", IDNo=" + IDNo + ", NameOtherPerson=" + NameOtherPerson + ", GenderOtherPerson=" + GenderOtherPerson
-				+ ", AgeOtherPerson=" + AgeOtherPerson + ", AddressOtherPerson=" + AddressOtherPerson
-				+ ", IDNoOtherPerson=" + IDNoOtherPerson + ", AdvancePayment=" + AdvancePayment + ", paymentStatus="
-				+ paymentStatus + ", Status=" + Status + ", room=" + room + ", cutomer=" + cutomer + "]";
+	public void setDeposit(double deposit) {
+		this.deposit = deposit;
 	}
 
+	public void setDigitalCheckin(boolean digitalCheckin) {
+		this.digitalCheckin = digitalCheckin;
+	}
+
+	public void setKeyCardIssued(boolean keyCardIssued) {
+		this.keyCardIssued = keyCardIssued;
+	}
+
+	public void setWifiDetails(String wifiDetails) {
+		this.wifiDetails = wifiDetails;
+	}
+
+	public void setWelcomeMessage(String welcomeMessage) {
+		this.welcomeMessage = welcomeMessage;
+	}
+
+	public void setLoyaltyPoints(int loyaltyPoints) {
+		this.loyaltyPoints = loyaltyPoints;
+	}
+
+	public void setStaff(String staff) {
+		this.staff = staff;
+	}
+
+	public void setCheckinTime(LocalDateTime checkinTime) {
+		this.checkinTime = checkinTime;
+	}
+
+	public void setAudit(String audit) {
+		this.audit = audit;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
 }

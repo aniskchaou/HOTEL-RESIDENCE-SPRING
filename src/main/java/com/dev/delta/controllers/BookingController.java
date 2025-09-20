@@ -226,25 +226,25 @@ public class BookingController {
 		Customer customer = new Customer();
 
 		customer.setAddress(checkIn.getAddress());
-		customer.setAge(checkIn.getAge());
+		customer.setAge(String.valueOf(checkIn.getAge()));
 		customer.setCity(checkIn.getCity());
 		customer.setCountry(checkIn.getCountry());
 		customer.setEmail(checkIn.getEmail());
-		customer.setFullname(checkIn.getFullname());
+		customer.setFullname(checkIn.getFullName());
 		customer.setGender(checkIn.getGender());
-		customer.setMobile(checkIn.getMobile());
+		customer.setMobile(checkIn.getPhone());
 		customer.setUser(user);
 
 		customerService.save(customer);
 
-		checkIn.setCutomer(customer);
+		//checkIn.setCutomer(customer);
 		checkIn.setPaymentStatus("Paid");
 		checkIn.setStatus("CheckIn");
 		CheckIn checkin = checkInService.save(checkIn);
 
 		notification = new Notification();
 		notification.setDate(new Date().toString());
-		notification.setName("New checkin added by " + checkIn.getFullname());
+		notification.setName("New checkin added by " + checkIn.getFullName());
 		notificationRepository.save(notification);
 
 		Invoice invoice = new Invoice();

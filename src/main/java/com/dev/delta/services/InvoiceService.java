@@ -20,7 +20,7 @@ public class InvoiceService {
 
 	public double calculateSubTotalPrice(InvoiceRepository invoiceRepository,CheckIn check) throws ParseException {
 		double res = 0;
-		long days=DateBlogUtil.diff2dates(check.getCheckIn(), check.getCheckOut());
+		long days=DateBlogUtil.diff2dates(check.getCheckIn().toString(), check.getCheckOut().toString());
 		for (Invoice i : invoiceRepository.findByCheckIn(check)) {
 			res += Double.parseDouble(i.getPrice());
 		}

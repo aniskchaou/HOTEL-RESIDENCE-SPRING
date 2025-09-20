@@ -188,7 +188,7 @@ public class RequestOrderController {
 	}
 
 	public List<CheckIn> getByCustomer(Customer customer) {
-		return checkInRepository.findByCutomer(customer);
+		return checkInRepository.findByCustomer(customer);
 	}
 
 	@GetMapping("/addhousekeepingorder")

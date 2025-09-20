@@ -99,6 +99,16 @@ public interface DTO {
 	Amenity amenity3 = new Amenity();
 	Amenity amenity4 = new Amenity();
 	CheckIn checkIn = new CheckIn();
+	CheckIn checkIn1 = new CheckIn();
+	CheckIn checkIn2 = new CheckIn();
+	CheckIn checkIn3 = new CheckIn();
+	CheckIn checkIn4 = new CheckIn();
+	CheckIn checkIn5 = new CheckIn();
+	CheckIn checkIn6 = new CheckIn();
+	CheckIn checkIn7 = new CheckIn();
+	CheckIn checkIn8 = new CheckIn();
+	CheckIn checkIn9 = new CheckIn();
+	CheckIn checkIn10 = new CheckIn();
 	RoomType roomType1 = new RoomType();
 	RoomType roomType2 = new RoomType();
 	RoomType roomType3 = new RoomType();

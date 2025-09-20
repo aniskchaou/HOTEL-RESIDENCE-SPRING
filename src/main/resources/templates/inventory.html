@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Management</title>
+    <link rel="stylesheet" th:href="@{/assets/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/font-awesome.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/dataTables.bootstrap4.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}" />
+</head>
+<body>
+    <div class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2><i class="fa fa-archive"></i> Inventory Management</h2>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#addItemModal"><i class="fa fa-plus"></i> Add Item</button>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Items</h5>
+                        <p class="card-text" th:text="${totalItems}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Low Stock Alerts</h5>
+                        <p class="card-text" th:text="${lowStockCount}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Expired/Damaged</h5>
+                        <p class="card-text" th:text="${expiredCount}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Value</h5>
+                        <p class="card-text" th:text="${totalValue}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="inventoryTable" class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Stock Level</th>
+                        <th>Supplier</th>
+                        <th>Expiry</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${inventoryItems}">
+                        <td th:text="${item.name}"></td>
+                        <td th:text="${item.category}"></td>
+                        <td th:text="${item.location}"></td>
+                        <td>
+                            <span th:text="${item.stockLevel}" th:classappend="${item.stockLevel &lt;= item.lowStockThreshold} ? 'text-danger font-weight-bold' : ''"></span>
+                        </td>
+                        <td th:text="${item.supplier}"></td>
+                        <td>
+                            <span th:text="${item.expiryDate}" th:classappend="${item.isExpired} ? 'badge badge-danger' : ''"></span>
+                        </td>
+                        <td th:text="${item.cost}"></td>
+                        <td>
+                            <span th:if="${item.isExpired}" class="badge badge-danger">Expired</span>
+                            <span th:if="${item.isDamaged}" class="badge badge-warning">Damaged</span>
+                            <span th:if="${!item.isExpired} && ${!item.isDamaged}" class="badge badge-success">OK</span>
+                        </td>
+                        <td>
+                            <div class="dropdown">
+                                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/view/' + ${item.id}}">View Details</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/edit/' + ${item.id}}">Edit Item</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/adjust/' + ${item.id}}">Adjust Stock</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/purchase/' + ${item.id}}">Create Purchase Order</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/assign/' + ${item.id}}">Assign to Department</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/mark-expired/' + ${item.id}}">Mark as Expired</a>
+                                    <a class="dropdown-item" href="#" th:href="@{'/inventory/mark-damaged/' + ${item.id}}">Mark as Damaged</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item text-danger" href="#" th:href="@{'/inventory/delete/' + ${item.id}}">Delete Item</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Alerts & Automation -->
+        <div class="mt-4">
+            <h4><i class="fa fa-bell"></i> Alerts & Automation</h4>
+            <ul>
+                <li>Low stock alerts sent via email and dashboard notifications.</li>
+                <li>Automatic reorder suggestions based on thresholds.</li>
+                <li>AI Forecasting: <a th:href="@{'/ai-dashboard/inventory-forecast'}">Predict consumption</a> based on season/occupancy.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Add Item Modal (placeholder) -->
+    <div class="modal fade" id="addItemModal" tabindex="-1" role="dialog" aria-labelledby="addItemModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addItemModalLabel">Add Inventory Item</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Add item form fields here -->
+                    <form th:action="@{/inventory/add}" method="post">
+                        <div class="form-group">
+                            <label for="itemName">Item Name</label>
+                            <input type="text" class="form-control" id="itemName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Category</label>
+                            <input type="text" class="form-control" id="itemCategory" name="category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemLocation">Location</label>
+                            <input type="text" class="form-control" id="itemLocation" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemStock">Stock Level</label>
+                            <input type="number" class="form-control" id="itemStock" name="stockLevel" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemSupplier">Supplier</label>
+                            <input type="text" class="form-control" id="itemSupplier" name="supplier">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemExpiry">Expiry Date</label>
+                            <input type="date" class="form-control" id="itemExpiry" name="expiryDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCost">Cost</label>
+                            <input type="number" class="form-control" id="itemCost" name="cost" step="0.01">
+                        </div>
+                        <button type="submit" class="btn btn-success">Add Item</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/assets/js/jquery.min.js}"></script>
+    <script th:src="@{/assets/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/assets/js/jquery.dataTables.min.js}"></script>
+    <script th:src="@{/assets/js/dataTables.bootstrap4.min.js}"></script>
+    <script>
+        $(document).ready(function() {
+            $('#inventoryTable').DataTable();
+        });
+    </script>
+</body>
+</html>

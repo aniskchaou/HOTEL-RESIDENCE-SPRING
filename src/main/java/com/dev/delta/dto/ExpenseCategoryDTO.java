@@ -22,6 +22,16 @@ public class ExpenseCategoryDTO implements DTO {
 		expenseCategoryRepository.save(expenseCategory);
 		expenseCategoryRepository.save(expenseCategory2);
 
+		// Add 10 specific categories of expenses
+		String[] categories = { "Food", "Maintenance", "Utilities", "Transport", "Office Supplies", "Cleaning", "Internet",
+				"Laundry", "Security", "Other" };
+		for (int i = 0; i < categories.length; i++) {
+			com.dev.delta.entities.ExpenseCategory cat = new com.dev.delta.entities.ExpenseCategory();
+			cat.setCategoryName(categories[i]);
+			cat.setStatus(i % 2 == 0 ? "Active" : "Inactive");
+			expenseCategoryRepository.save(cat);
+		}
+
 		expenseCategoryI18n.setCategoryNameI18n("Category");
 		expenseCategoryI18n.setLangI18n("EN");
 		expenseCategoryI18n.setGetTitleI18n("Expense Category");

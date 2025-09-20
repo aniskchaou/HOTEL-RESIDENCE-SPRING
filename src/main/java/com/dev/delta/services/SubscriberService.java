@@ -41,8 +41,16 @@ public class SubscriberService {
 		subcriberRepository.save(subcriber);
 	}
 
+	public Subscriber findById(Long id) {
+		return subcriberRepository.findById(id).orElse(null);
+	}
+
+	public Subscriber update(Long id, Subscriber subscriber) {
+		subscriber.setId(id);
+		return subcriberRepository.save(subscriber);
+	}
+
 	public void delete(Long id) {
-		// TODO Auto-generated method stub
 		subcriberRepository.deleteById(id);
 	}
 

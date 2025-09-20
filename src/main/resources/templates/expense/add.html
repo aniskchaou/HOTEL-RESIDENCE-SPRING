@@ -139,11 +139,15 @@
                                                   </div>
                                                 
                                                 
-                                                  
+                                                  <div class="col-md-4 mb-3">
+                                                    <label for="descriptionField">Description</label>
+                                                    <input name="description" type="text" class="form-control" id="descriptionField" placeholder="Description">
+                                                </div>
                                             </div>
-                                            <button class="btn btn-primary" type="submit"><i class="fa fa-plus" aria-hidden="true"
-                                             th:text="${itemI18n.createTitleI18n}"></i>
-                                              Create</button>
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="fa fa-plus" aria-hidden="true"></i>
+                                                <span th:text="${itemI18n.createTitleI18n}">Create</span>
+                                            </button>
                                         </form>
                                     </div>
                         </div>

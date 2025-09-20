@@ -1,0 +1,372 @@
+
+<!doctype html>
+<html class="no-js" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>VIP Guest Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/metisMenu.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.18/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.jqueryui.min.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/default-css.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
+</head>
+<body>
+    <div id="preloader"><div class="loader"></div></div>
+    <div class="page-container">
+        <div class="sidebar-menu">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <a th:href="@{/}"><img src="assets/images/icon/logo.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="main-menu">
+                <div th:insert="includes/menu :: menu"></div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-sm-8 clearfix">
+                        <div class="nav-btn pull-left"><span></span><span></span><span></span></div>
+                        <div class="search-box pull-left">
+                            <form action="#">
+                                <input type="text" name="search" placeholder="Search VIP Guests..." required> <i class="ti-search"></i>
+                            </form>
+                        </div>
+                    </div>
+                    <span class="col-md-6 col-sm-4 clearfix" th:insert="includes/notification_bar :: notification_bar"></span>
+                </div>
+            </div>
+            <div class="page-title-area">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <div class="breadcrumbs-area clearfix">
+                            <h4 class="page-title pull-left">VIP Guest Management</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 clearfix">
+                        <div th:insert="includes/usermenu :: usermenu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content-inner">
+                <div class="container-fluid mb-3">
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <button class="btn btn-success btn-sm" data-toggle="modal" data-target="#addVIPModal"><i class="fa fa-plus"></i> Add VIP Guest</button>
+                            <button class="btn btn-info btn-sm mx-1" id="bulkUpgrade" disabled><i class="fa fa-arrow-up"></i> Bulk Upgrade Tier</button>
+                            <button class="btn btn-warning btn-sm mx-1" id="bulkOffer" disabled><i class="fa fa-gift"></i> Bulk Offer Complimentary</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button class="btn btn-outline-success btn-sm" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-control-sm" placeholder="Search by name/tier/status">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Tier</option>
+                                <option>Silver</option>
+                                <option>Gold</option>
+                                <option>Platinum</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-control-sm">
+                                <option>Filter by Loyalty Points</option>
+                                <option>0-1000</option>
+                                <option>1001-5000</option>
+                                <option>5001+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="filter-bar mb-3 d-flex flex-wrap gap-2 align-items-center">
+                                    <input type="text" id="searchInput" class="form-control form-control-sm w-auto mx-1" placeholder="Search...">
+                                    <label>Tier:
+                                        <select id="tierFilter" class="form-control form-control-sm w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Silver">Silver</option>
+                                            <option value="Gold">Gold</option>
+                                            <option value="Platinum">Platinum</option>
+                                        </select>
+                                    </label>
+                                    <label>Status:
+                                        <select id="statusFilter" class="form-control form-control-sm w-auto mx-1">
+                                            <option value="">All</option>
+                                            <option value="Active">Active</option>
+                                            <option value="Inactive">Inactive</option>
+                                        </select>
+                                    </label>
+                                    <button class="btn btn-warning btn-xs mx-1" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+                                    <button class="btn btn-success btn-xs mx-1" id="exportCsvBtn"><i class="fa fa-file-excel-o"></i> Export CSV</button>
+                                </div>
+                                <div class="bulk-actions mb-2">
+                                    <button class="btn btn-info btn-xs" id="bulkUpgrade" disabled>Bulk Upgrade Tier</button>
+                                    <button class="btn btn-warning btn-xs" id="bulkOffer" disabled>Bulk Offer Complimentary</button>
+                                </div>
+                                <h4 class="header-title">
+                                    <button class="btn btn-rounded btn-success mb-3" data-toggle="modal" data-target="#addVIPModal"><i class="fa fa-plus"></i> Add VIP Guest</button>
+                                </h4>
+                                <div class="data-tables">
+                                    <table id="dataTable" class="table table-bordered table-hover text-center">
+                                        <thead class="bg-light text-capitalize">
+                                            <tr>
+                                                <th><input type="checkbox" id="selectAll"></th>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>VIP Level</th>
+                                                <th>Preferences</th>
+                                                <th>Privileges</th>
+                                                <th>Loyalty Points</th>
+                                                <th>Lifetime Spend</th>
+                                                <th>Stay Frequency</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="vip : ${vipGuests}">
+                                                <td><input type="checkbox" class="row-select"></td>
+                                                <td th:text="${vip.id}"></td>
+                                                <td th:text="${vip.customer?.name}"></td>
+                                                <td><span class="badge" th:classappend="${vip.vipLevel == 'Platinum'} ? 'badge-warning' : ${vip.vipLevel == 'Gold'} ? 'badge-success' : 'badge-secondary'" th:text="${vip.vipLevel}"></span></td>
+                                                <td>
+                                                    <span th:text="${vip.preferences}"></span>
+                                                    <span th:if="${vip.birthday}" class="badge badge-info ml-1">Birthday: <span th:text="${vip.birthday}"></span></span>
+                                                    <span th:if="${vip.anniversary}" class="badge badge-info ml-1">Anniversary: <span th:text="${vip.anniversary}"></span></span>
+                                                </td>
+                                                <td>
+                                                    <span th:if="${vip.freeLateCheckout}" class="badge badge-success">Free Late Checkout</span>
+                                                    <span th:if="${vip.freeUpgrade}" class="badge badge-success">Free Upgrade</span>
+                                                    <span th:if="${vip.priorityReservation}" class="badge badge-success">Priority Reservation</span>
+                                                    <span th:if="${vip.complimentaryService}" class="badge badge-success">Complimentary Service</span>
+                                                </td>
+                                                <td th:text="${vip.loyaltyPoints}"></td>
+                                                <td th:text="${vip.lifetimeSpend}"></td>
+                                                <td th:text="${vip.stayFrequency}"></td>
+                                                <td><span class="badge" th:classappend="${vip.status == 'Active'} ? 'badge-success' : 'badge-secondary'" th:text="${vip.status}"></span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-flat btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Actions</button>
+                                                        <div class="dropdown-menu">
+                                                            <h6 class="dropdown-header">VIP Guest Management</h6>
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#profileModal" onclick="showProfile(this)" th:data-id="${vip.id}"><i class="fa fa-user"></i> View Profile</a>
+                                                            <a class="dropdown-item" href="#" onclick="upgradeTier(this)" th:data-id="${vip.id}"><i class="fa fa-arrow-up"></i> Upgrade Tier</a>
+                                                            <a class="dropdown-item" href="#" onclick="downgradeTier(this)" th:data-id="${vip.id}"><i class="fa fa-arrow-down"></i> Downgrade Tier</a>
+                                                            <a class="dropdown-item" href="#" onclick="grantLateCheckout(this)" th:data-id="${vip.id}"><i class="fa fa-clock-o"></i> Grant Late Checkout</a>
+                                                            <a class="dropdown-item" href="#" onclick="offerComplimentary(this)" th:data-id="${vip.id}"><i class="fa fa-gift"></i> Offer Complimentary</a>
+                                                            <a class="dropdown-item" href="#" onclick="adjustPoints(this)" th:data-id="${vip.id}"><i class="fa fa-star"></i> Adjust Loyalty Points</a>
+                                                            <a class="dropdown-item" href="#" onclick="viewHistory(this)" th:data-id="${vip.id}"><i class="fa fa-history"></i> View Stay History</a>
+                                                            <a class="dropdown-item" href="#" onclick="sendOffer(this)" th:data-id="${vip.id}"><i class="fa fa-envelope"></i> Send Personalized Offer</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Modals -->
+                                <div class="modal fade" id="addVIPModal" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Add VIP Guest</h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-6">
+                                                            <label>Name</label>
+                                                            <input type="text" class="form-control" required>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label>VIP Level</label>
+                                                            <select class="form-control">
+                                                                <option>Silver</option>
+                                                                <option>Gold</option>
+                                                                <option>Platinum</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-6">
+                                                            <label>Preferences</label>
+                                                            <input type="text" class="form-control" placeholder="Room type, amenities, food, services">
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label>Birthday</label>
+                                                            <input type="date" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="form-group col-md-6">
+                                                            <label>Anniversary</label>
+                                                            <input type="date" class="form-control">
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label>Loyalty Points</label>
+                                                            <input type="number" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-success">Add VIP Guest</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="profileModalLabel">VIP Guest Profile</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body" id="modalProfileBody">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Personal Info</h6>
+                                                        <ul class="list-group mb-3" id="profileList">
+                                                            <li class="list-group-item">Name: <span id="modalName"></span></li>
+                                                            <li class="list-group-item">VIP Level: <span id="modalLevel"></span></li>
+                                                            <li class="list-group-item">Birthday: <span id="modalBirthday"></span></li>
+                                                            <li class="list-group-item">Anniversary: <span id="modalAnniversary"></span></li>
+                                                        </ul>
+                                                        <h6>Preferences</h6>
+                                                        <textarea class="form-control mb-2" rows="2" placeholder="Room, amenities, food, services..."></textarea>
+                                                        <input class="form-control mb-2" placeholder="Tags (comma separated)">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Privileges</h6>
+                                                        <ul class="list-group mb-3" id="privilegesList">
+                                                            <li class="list-group-item">Free Late Checkout</li>
+                                                            <li class="list-group-item">Free Upgrade</li>
+                                                            <li class="list-group-item">Priority Reservation</li>
+                                                            <li class="list-group-item">Complimentary Service</li>
+                                                        </ul>
+                                                        <h6 class="mt-3">Loyalty & Revenue</h6>
+                                                        <ul class="list-group" id="loyaltyList">
+                                                            <li class="list-group-item">Loyalty Points: <span id="modalPoints"></span></li>
+                                                            <li class="list-group-item">Lifetime Spend: <span id="modalSpend"></span></li>
+                                                            <li class="list-group-item">Stay Frequency: <span id="modalFrequency"></span></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Analytics Section -->
+                                <div class="card mt-4">
+                                    <div class="card-header">Analytics</div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <h6>VIP Contribution</h6>
+                                                <p>Total VIP Guests: <span id="analyticsTotal"></span></p>
+                                                <p>VIP Revenue: <span id="analyticsRevenue"></span></p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Loyalty & Rewards</h6>
+                                                <p>Total Points Awarded: <span id="analyticsPoints"></span></p>
+                                                <p>Avg. Tier: <span id="analyticsTier"></span></p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Personalization</h6>
+                                                <p>Birthdays/Anniversaries This Month: <span id="analyticsEvents"></span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div th:insert="includes/footer :: footer"></div>
+        </footer>
+        <div th:insert="includes/settings :: settings"></div>
+    </div>
+    <div th:insert="includes/scripts :: scripts"></div>
+    <script>
+        // Export table to CSV
+        if (document.getElementById('exportCsvBtn')) {
+            document.getElementById('exportCsvBtn').addEventListener('click', function() {
+                var table = document.getElementById('dataTable');
+                var rows = Array.from(table.querySelectorAll('tr'));
+                var csv = rows.map(row => Array.from(row.querySelectorAll('th,td')).map(cell => '"'+cell.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');
+                var blob = new Blob([csv], { type: 'text/csv' });
+                var url = window.URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'vipguests.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+        }
+        // Bulk select logic
+        const selectAll = document.getElementById('selectAll');
+        const rowCheckboxes = document.getElementsByClassName('row-select');
+        function updateBulkButtons() {
+            const checked = Array.from(rowCheckboxes).some(cb => cb.checked);
+            if(document.getElementById('bulkUpgrade')) document.getElementById('bulkUpgrade').disabled = !checked;
+            if(document.getElementById('bulkOffer')) document.getElementById('bulkOffer').disabled = !checked;
+        }
+        if(selectAll) {
+            selectAll.addEventListener('change', function() {
+                Array.from(rowCheckboxes).forEach(cb => cb.checked = selectAll.checked);
+                updateBulkButtons();
+            });
+        }
+        Array.from(rowCheckboxes).forEach(cb => cb.addEventListener('change', updateBulkButtons));
+        // Dummy modal details loader
+        window.showProfile = function(el) { /* Show static advanced features UI in modal */ };
+        // Dummy advanced actions
+        window.upgradeTier = function(el) { alert('Upgrade tier for VIP: ' + el.getAttribute('data-id')); };
+        window.downgradeTier = function(el) { alert('Downgrade tier for VIP: ' + el.getAttribute('data-id')); };
+        window.grantLateCheckout = function(el) { alert('Grant late checkout for VIP: ' + el.getAttribute('data-id')); };
+        window.offerComplimentary = function(el) { alert('Offer complimentary for VIP: ' + el.getAttribute('data-id')); };
+        window.adjustPoints = function(el) { alert('Adjust loyalty points for VIP: ' + el.getAttribute('data-id')); };
+        window.viewHistory = function(el) { alert('View stay history for VIP: ' + el.getAttribute('data-id')); };
+        window.sendOffer = function(el) { alert('Send personalized offer to VIP: ' + el.getAttribute('data-id')); };
+        document.getElementById('bulkUpgrade') && document.getElementById('bulkUpgrade').addEventListener('click', function() {
+            alert('Bulk upgrade tier for selected VIPs!');
+        });
+        document.getElementById('bulkOffer') && document.getElementById('bulkOffer').addEventListener('click', function() {
+            alert('Bulk offer complimentary for selected VIPs!');
+        });
+    </script>
+</body>
+</html>

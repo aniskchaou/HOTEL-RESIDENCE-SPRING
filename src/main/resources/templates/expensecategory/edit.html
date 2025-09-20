@@ -99,18 +99,26 @@
                           <div class="card-body">
                                         
                                         <form class="needs-validation" novalidate="" 
-                                        th:action="@{/updateexpensecategory/{id}(id=${item.id})}" th:object="${item}"
-                                         method="post">
-                                            <div class="form-row">
-                                                <div class="col-md-4 mb-3">
-                                                    <label for="validationCustom01" th:text="${itemI18n.CategoryNameI18n}">Name</label>
-                                                    <input th:value="${item.CategoryName}" name="CategoryName" type="text" class="form-control" id="validationCustom01" placeholder="Name"  required="">
-                                                   
-                                                </div>
-                                            </div>
-                                            <button th:text="${itemI18n?.editTitleI18n}" class="btn btn-primary" type="submit"><i class="fa fa-plus" aria-hidden="true"></i>
-                                              Create</button>
-                                        </form>
+    th:action="@{/updateexpensecategory/{id}(id=${item.id})}" th:object="${item}"
+    method="post">
+    <div class="form-row">
+        <div class="col-md-4 mb-3">
+            <label for="validationCustom01" th:text="${itemI18n.CategoryNameI18n}">Name</label>
+            <input th:value="${item.CategoryName}" name="CategoryName" type="text" class="form-control" id="validationCustom01" placeholder="Name" required="">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="statusSelect">Status</label>
+            <select name="Status" class="form-control" id="statusSelect" required>
+                <option value="">Select Status</option>
+                <option value="Active" th:selected="${item.Status == 'Active'}">Active</option>
+                <option value="Inactive" th:selected="${item.Status == 'Inactive'}">Inactive</option>
+            </select>
+        </div>
+    </div>
+    <button th:text="${itemI18n?.editTitleI18n}" class="btn btn-primary" type="submit">
+        <i class="fa fa-plus" aria-hidden="true"></i> Create
+    </button>
+</form>
                                     </div>
                         </div>
                     </div>
